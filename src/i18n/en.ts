@@ -22,6 +22,7 @@ export const en: Dict = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     close: 'Close',
+    skipToContent: 'Skip to content',
     home: 'bbloom home',
   },
 

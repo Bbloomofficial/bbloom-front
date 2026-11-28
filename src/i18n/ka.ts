@@ -22,6 +22,7 @@ export const ka: Dict = {
     openMenu: 'მენიუს გახსნა',
     closeMenu: 'მენიუს დახურვა',
     close: 'დახურვა',
+    skipToContent: 'მთავარ შინაარსზე გადასვლა',
     home: 'ბიბლუმის მთავარი გვერდი',
   },
 

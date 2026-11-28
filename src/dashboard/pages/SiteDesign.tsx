@@ -243,7 +243,7 @@ export default function SiteDesign() {
           {preview && preview.allowed && (
             <div className="mt-4 space-y-4">
               {losesOrdering && (
-                <div className="rounded-2xl bg-danger-soft p-4">
+                <div className="rounded-2xl bg-danger/10 p-4">
                   <p className="text-sm font-extrabold text-danger">
                     {t.design.ordersHeadline}
                   </p>

@@ -319,6 +319,7 @@ export default function OrderDetail({
           <input
             className="field mt-3"
             placeholder={t.orders.detail.refundNotePlaceholder}
+            aria-label={t.orders.detail.refundNotePlaceholder}
             maxLength={300}
             value={refundNote}
             onChange={(event) => setRefundNote(event.target.value)}

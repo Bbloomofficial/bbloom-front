@@ -438,6 +438,9 @@ export default function Layout({
 
   return (
     <div className="min-h-screen bg-sunken lg:flex">
+      <a href="#dash-main" className="sr-only rounded-full border border-ink-100 bg-surface px-4 py-2 text-sm font-semibold text-ink-900 shadow-lg focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-[200] focus:px-4 focus:py-2">
+        {t.nav.skipToContent}
+      </a>
       {/* The sidebar scrolls on its own so a long website list cannot push the
           navigation off the bottom of a short window. */}
       <aside className="sticky top-0 z-40 hidden h-screen w-64 shrink-0 border-e border-ink-100 bg-surface lg:block">
@@ -489,7 +492,7 @@ export default function Layout({
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         {active && <SiteTabs site={active} />}
 
-        <main className="container-page flex-1 space-y-6 py-8 sm:py-10">
+        <main id="dash-main" tabIndex={-1} className="container-page flex-1 space-y-6 py-8 focus:outline-none sm:py-10">
           {/*
             The banner goes first once there is a website, because from that point
             on it explains a live restriction: the publish button is refusing, and

@@ -44,6 +44,8 @@ export type DashboardStrings = {
     sites: string;
     account: string;
     menu: string;
+    /** The first link on every screen, shown only to keyboard users. */
+    skipToContent: string;
   };
   signedInAs: string;
   privacyLink: string;
@@ -652,6 +654,7 @@ const en: DashboardStrings = {
     sites: "Websites",
     account: "Account",
     menu: "Menu",
+    skipToContent: "Skip to content",
   },
   signedInAs: "Signed in as",
   privacyLink: "Privacy",
@@ -1366,6 +1369,7 @@ const ka: DashboardStrings = {
     sites: "ვებგვერდები",
     account: "ანგარიში",
     menu: "მენიუ",
+    skipToContent: "მთავარ შინაარსზე გადასვლა",
   },
   signedInAs: "შესული ხართ როგორც",
   privacyLink: "კონფიდენციალურობა",

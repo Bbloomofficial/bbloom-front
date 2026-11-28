@@ -163,7 +163,7 @@ export default function Inbox() {
               <p className="p-6 text-sm text-ink-400">{t.loading}</p>
             ) : list.error ? (
               <div className="p-6">
-                <p className="text-sm font-semibold text-danger">
+                <p className="text-sm font-semibold text-danger" role="alert">
                   {list.error.message}
                 </p>
                 <button
