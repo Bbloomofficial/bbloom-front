@@ -57,7 +57,7 @@ const LABELS: Record<string, { ka: string; en: string }> = {
   email: { ka: "ელფოსტა", en: "Email" },
   hours: { ka: "სამუშაო საათები", en: "Opening hours" },
   note: { ka: "შენიშვნა", en: "Note" },
-  eyebrow: { ka: "წინა ტექსტი", en: "Eyebrow" },
+  eyebrow: { ka: "ზედა წარწერა", en: "Eyebrow" },
   quote: { ka: "ციტატა", en: "Quote" },
   author: { ka: "ავტორი", en: "Author" },
   question: { ka: "კითხვა", en: "Question" },
@@ -120,14 +120,14 @@ export function itemSummary(item: Record<string, unknown>): string {
 }
 
 const SECTION_LABELS: Record<string, { ka: string; en: string }> = {
-  header: { ka: "თავსართი", en: "Header" },
+  header: { ka: "ზედა ზოლი", en: "Header" },
   hero: { ka: "მთავარი ბანერი", en: "Main banner" },
   about: { ka: "ჩვენ შესახებ", en: "About" },
   products: { ka: "პროდუქტები", en: "Products" },
   menu: { ka: "მენიუ", en: "Menu" },
   hours: { ka: "სამუშაო საათები", en: "Opening hours" },
   contact: { ka: "კონტაქტი", en: "Contact" },
-  footer: { ka: "ქვედა ნაწილი", en: "Footer" },
+  footer: { ka: "ქვედა ზოლი", en: "Footer" },
   gallery: { ka: "გალერეა", en: "Gallery" },
   testimonials: { ka: "შეფასებები", en: "Testimonials" },
   faq: { ka: "ხდკ", en: "FAQ" },
