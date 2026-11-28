@@ -478,7 +478,7 @@ export default function Layout({
             type="button"
             aria-label={t.close}
             onClick={() => setDrawer(false)}
-            className="absolute inset-0 h-full w-full bg-ink-900/40"
+            className="absolute inset-0 h-full w-full bg-contrast/60"
           />
           <div className="absolute inset-y-0 start-0 w-72 max-w-[85vw] border-e border-ink-100 bg-surface shadow-xl">
             {sidebar}

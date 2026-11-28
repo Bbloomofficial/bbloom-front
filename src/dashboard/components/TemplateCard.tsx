@@ -74,7 +74,7 @@ export default function TemplateCard({
       }`}
     >
       {locked && (
-        <span className="absolute end-2 top-2 z-10 inline-flex items-center gap-1 rounded-full bg-ink-900/85 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur">
+        <span className="absolute end-2 top-2 z-10 inline-flex items-center gap-1 rounded-full bg-contrast/85 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur">
           <svg
             viewBox="0 0 20 20"
             className="h-3 w-3 shrink-0"

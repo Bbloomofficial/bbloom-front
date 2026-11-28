@@ -876,7 +876,7 @@ export default function TryEditor() {
       ) : null}
 
       {save.phase !== "idle" ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-900/40 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-contrast/60 p-4">
           <div className="w-full max-w-md rounded-2xl border border-ink-100 bg-canvas p-6 shadow-xl">
             {save.phase === "signedIn" ? (
               <div className="flex flex-col gap-3">

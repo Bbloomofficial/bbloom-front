@@ -66,7 +66,7 @@ export default function AuthModal({
 
   return (
     <div
-      className="fixed inset-0 z-[100] overflow-y-auto bg-ink-900/50 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] overflow-y-auto bg-contrast/60 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={mode === "register" ? dash.register.title : dash.login.title}
