@@ -89,6 +89,7 @@ export function LocationPanel({
           {t.locationAddress}
         </span>
         <input
+          autoComplete="off"
           className={inputClass}
           value={address}
           onChange={(event) => {
@@ -103,6 +104,8 @@ export function LocationPanel({
           {t.locationMapUrl}
         </span>
         <input
+          autoComplete="off"
+          spellCheck={false}
           className={inputClass}
           value={mapUrl}
           dir="ltr"

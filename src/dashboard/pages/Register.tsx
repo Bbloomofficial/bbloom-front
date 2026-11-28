@@ -189,6 +189,7 @@ export default function Register() {
               {t.register.email}
             </label>
             <input
+              spellCheck={false}
               id="register-email"
               name="email"
               type="email"

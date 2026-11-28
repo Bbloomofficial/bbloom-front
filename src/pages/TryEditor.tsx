@@ -123,6 +123,7 @@ function FieldInput({
       {label}
       {field.kind === "textarea" ? (
         <textarea
+          autoComplete="off"
           id={domId}
           className={`${inputClass} mt-1.5 min-h-24`}
           value={value}
@@ -130,6 +131,7 @@ function FieldInput({
         />
       ) : (
         <input
+          autoComplete="off"
           id={domId}
           className={`${inputClass} mt-1.5`}
           value={value}
@@ -544,6 +546,7 @@ export default function TryEditor() {
               {t.businessName}
             </span>
             <input
+              autoComplete="off"
               className={`${inputClass} mt-1.5`}
               value={draft.businessName}
               placeholder={preview.site.businessName}
@@ -974,6 +977,7 @@ export default function TryEditor() {
                       {t.fullName}
                     </span>
                     <input
+                      autoComplete="name"
                       name="fullName"
                       required
                       className={`${inputClass} mt-1.5`}
@@ -986,6 +990,7 @@ export default function TryEditor() {
                     {t.email}
                   </span>
                   <input
+                    spellCheck={false}
                     name="email"
                     type="email"
                     required

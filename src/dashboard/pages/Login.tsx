@@ -113,6 +113,7 @@ export default function Login() {
               {t.login.email}
             </label>
             <input
+              spellCheck={false}
               id="dashboard-email"
               name="email"
               type="email"

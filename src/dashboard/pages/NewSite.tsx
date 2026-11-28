@@ -105,6 +105,7 @@ export default function NewSite() {
               {t.newSite.businessName}
             </label>
             <input
+              autoComplete="off"
               id="new-site-name"
               required
               className="field"

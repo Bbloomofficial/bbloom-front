@@ -366,6 +366,7 @@ function Field({
     case "number":
       control = (
         <input
+          autoComplete="off"
           id={id}
           aria-describedby={described}
           type="number"
@@ -381,6 +382,7 @@ function Field({
     case "richtext":
       control = (
         <textarea
+          autoComplete="off"
           id={id}
           aria-describedby={described}
           rows={field.type === "richtext" ? 6 : 3}
@@ -393,6 +395,8 @@ function Field({
     default:
       control = (
         <input
+          autoComplete="off"
+          spellCheck={field.type === "link" ? false : undefined}
           id={id}
           aria-describedby={described}
           type={field.type === "link" ? "url" : "text"}

@@ -218,6 +218,7 @@ export default function EnquiryDetail({
           {t.detail.note}
         </label>
         <textarea
+          autoComplete="off"
           id="enquiry-note"
           rows={3}
           className="field resize-y"

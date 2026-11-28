@@ -516,6 +516,7 @@ export default function Billing() {
                 }}
               >
                 <input
+                  spellCheck={false}
                   id="promo-code"
                   className="field max-w-56 flex-1"
                   value={promoInput}

@@ -281,6 +281,7 @@ export default function OrderDetail({
           {t.orders.detail.internalNote}
         </label>
         <textarea
+          autoComplete="off"
           id="order-note"
           rows={3}
           className="field resize-y"
@@ -317,6 +318,7 @@ export default function OrderDetail({
             {t.orders.detail.refundHint}
           </p>
           <input
+            autoComplete="off"
             className="field mt-3"
             placeholder={t.orders.detail.refundNotePlaceholder}
             aria-label={t.orders.detail.refundNotePlaceholder}
