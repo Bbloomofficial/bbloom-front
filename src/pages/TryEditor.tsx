@@ -102,6 +102,9 @@ function FieldInput({
             <img
               src={value}
               alt=""
+              width={80}
+              height={56}
+              loading="lazy"
               className="h-14 w-20 shrink-0 rounded-lg border border-ink-100 bg-ink-50 object-cover"
             />
           ) : null}

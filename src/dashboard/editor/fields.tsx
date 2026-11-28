@@ -80,6 +80,8 @@ function MediaThumb({ src, alt }: { src: string; alt: string }) {
     <img
       src={src}
       alt={alt}
+      width={112}
+      height={80}
       className="h-20 w-28 shrink-0 rounded-lg border border-ink-100 bg-ink-50 object-cover"
       loading="lazy"
       decoding="async"
