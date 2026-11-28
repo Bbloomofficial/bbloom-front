@@ -10,7 +10,6 @@ export default function About() {
       <section className="border-b border-ink-100 bg-ink-50/50 py-16 sm:py-20">
         <div className="container-page">
           <SectionHeading
-            eyebrow={t.aboutPage.eyebrow}
             title={t.aboutPage.title}
             description={t.aboutPage.description}
           />
@@ -35,7 +34,6 @@ export default function About() {
       <section className="bg-ink-50/50 py-16 sm:py-20">
         <div className="container-page">
           <SectionHeading
-            eyebrow={t.aboutPage.valuesEyebrow}
             title={t.aboutPage.valuesTitle}
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2">

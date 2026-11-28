@@ -87,7 +87,7 @@ These change between themes. Prefer them over raw steps.
 | `sunken` | `#f2f4f9` | `#0b0e17` | What a panel sits on, where the page needs to recede (dashboard backgrounds, inset boxes) |
 | `control` | `#ffffff` | `#202738` | The fill of an interactive control: button, field, select |
 | `contrast` | `#12151f` | `#05070d` | **Dark in both themes.** Dark bands, overlays, scrims |
-| `tint` | `#fdf2f8` | `#3a1c2e` | Soft brand fill: secondary button hover, eyebrow |
+| `tint` | `#fdf2f8` | `#3a1c2e` | Soft brand fill: secondary button hover |
 | `tint-strong` | `#fce7f3` | `#4a2338` | Field focus ring |
 | `tint-fg` | `#be185d` | `#f9a8d4` | Brand-coloured text on `tint`, and brand links (5.53:1 / 8.36:1) |
 | `success` | `#059669` | `#34d399` | Success icons and dots; success text only at large sizes |
@@ -179,7 +179,7 @@ Each of these caused a real bug.
 
 | Radius | Use |
 | --- | --- |
-| `rounded-full` | Buttons, pills, chips, the eyebrow |
+| `rounded-full` | Buttons, pills, chips |
 | `rounded-3xl` | Panels and cards |
 | `rounded-2xl` | Fields, banners, inset boxes |
 | `rounded-xl` | Icon buttons, the logo mark, small action buttons |
@@ -249,8 +249,8 @@ Use the shared classes in `src/index.css` before writing your own.
   The building block of the dashboard and admin.
 - **Card:** `.card`, a panel that answers the pointer: pink border and a soft
   pink shadow on hover. Use it for things you click.
-- **Eyebrow:** `.eyebrow`, a small uppercase `tint` pill above a marketing
-  heading.
+- **No eyebrows.** Headings stand alone: there is no small label above a
+  title anywhere on the site. The style was removed in November 2026.
 
 ### Pills and status
 

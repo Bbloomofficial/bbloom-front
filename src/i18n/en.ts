@@ -35,7 +35,6 @@ export const en: Dict = {
   whatsapp: { label: 'Message us on WhatsApp' },
 
   hero: {
-    eyebrow: 'Ads + websites for your businesses',
     titleLine1: 'Grow your business,',
     titleLine2: 'get more customers.',
     subtitle:
@@ -71,19 +70,16 @@ export const en: Dict = {
   },
 
   servicesSection: {
-    eyebrow: 'What we do',
     title: 'Everything you need to be found and chosen',
     seeAll: 'See all services',
   },
 
   process: {
-    eyebrow: 'How it works',
     title: 'From first conversation to first customers in four steps',
     pageTitle: 'Simple and transparent',
   },
 
   faqSection: {
-    eyebrow: 'FAQ',
     title: 'Questions we get asked a lot',
     beforeYouAsk: 'Before you ask',
     pricingQuestions: 'Pricing questions',
@@ -102,14 +98,12 @@ export const en: Dict = {
   },
 
   servicesPage: {
-    eyebrow: 'Services',
     title: 'Ads that get seen. Websites that get chosen.',
     description:
       'Pick one piece or let us run the whole thing. Everything is built around one measurement: how many new customers you get.',
   },
 
   pricingPage: {
-    eyebrow: 'Pricing',
     title: 'Build free. Pay when you grow.',
     description:
       'Create your website and publish it free at bbloom.ge — no card required. Upgrade when you want your own domain or features like order management and customer accounts.',
@@ -132,7 +126,6 @@ export const en: Dict = {
   },
 
   templatesPage: {
-    eyebrow: 'Templates',
     title: 'Fifteen websites. Pick the one that fits.',
     description:
       'Every template below is a real, working website — not a mockup. Open any demo, scroll it, filter the catalogue, try it on your phone. For businesses and for people advertising themselves alike, yours is built on the same foundation with your photos and your words.',
@@ -161,7 +154,6 @@ export const en: Dict = {
   },
 
   aboutPage: {
-    eyebrow: 'About bbloom',
     title: 'We help small businesses bloom',
     description:
       'bbloom started because too many good local businesses were invisible online while worse ones with bigger budgets got all the attention. We level that out.',
@@ -171,7 +163,6 @@ export const en: Dict = {
       'We keep the toolkit deliberately small — Instagram and Facebook advertising, and websites that convert. Doing two things exceptionally well beats doing ten things adequately.',
       'Every client gets a direct line to the person running their account. No ticket queues, no account managers reading a script.',
     ],
-    valuesEyebrow: 'What we believe',
     valuesTitle: 'Four things we will not compromise on',
     values: [
       {
@@ -194,7 +185,6 @@ export const en: Dict = {
   },
 
   contactPage: {
-    eyebrow: 'Contact',
     title: 'Get in touch',
     description:
       'Send us a message or give us a call and tell us what your business needs. We will get back to you.',
@@ -206,7 +196,6 @@ export const en: Dict = {
   },
 
   notFound: {
-    eyebrow: '404',
     title: "This page hasn't bloomed yet",
     body: 'The page you are looking for moved or never existed. Let us get you back on track.',
     cta: 'Back to home',

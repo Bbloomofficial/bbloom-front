@@ -253,9 +253,6 @@
     @apply rounded-3xl border border-ink-100 bg-surface p-6 break-words transition hover:border-bloom-200 hover:shadow-xl hover:shadow-bloom-600/5 sm:p-7 dark:hover:border-bloom-700;
   }
 
-  .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full bg-tint px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-tint-fg;
-  }
 
   .field {
     @apply w-full rounded-2xl border border-ink-100 bg-control px-4 py-3 text-sm text-ink-900 outline-none transition placeholder:text-ink-400 focus:border-bloom-400 focus:ring-4 focus:ring-tint-strong;

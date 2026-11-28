@@ -253,7 +253,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <Logo />
         </Link>
         <span className="shrink-0 whitespace-nowrap rounded-full bg-tint px-2.5 py-1 text-xs font-semibold text-tint-fg">
-          {t.brand}
+          {t.staffBadge}
         </span>
       </div>
 

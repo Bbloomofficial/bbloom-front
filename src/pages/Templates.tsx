@@ -121,7 +121,6 @@ export default function Templates() {
       <section className="border-b border-ink-100 bg-ink-50/50 py-16 sm:py-20">
         <div className="container-page">
           <SectionHeading
-            eyebrow={t.templatesPage.eyebrow}
             title={t.templatesPage.title}
             description={t.templatesPage.description}
           />

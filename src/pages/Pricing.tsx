@@ -34,7 +34,6 @@ export default function Pricing() {
       <section className="border-b border-ink-100 bg-ink-50/50 py-16 sm:py-20">
         <div className="container-page">
           <SectionHeading
-            eyebrow={t.pricingPage.eyebrow}
             title={t.pricingPage.title}
             description={t.pricingPage.description}
           />
@@ -126,7 +125,7 @@ export default function Pricing() {
 
       <section className="bg-ink-50/50 py-16 sm:py-20">
         <div className="container-page">
-          <SectionHeading eyebrow={t.faqSection.eyebrow} title={t.faqSection.pricingQuestions} />
+          <SectionHeading title={t.faqSection.pricingQuestions} />
           <div className="mt-12">
             <FaqAccordion items={t.faqs} />
           </div>

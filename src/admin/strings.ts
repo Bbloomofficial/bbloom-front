@@ -7,6 +7,8 @@ import type { Locale } from "../i18n";
  */
 export type AdminStrings = {
   brand: string;
+  /** The badge beside the logo, read together with it: short, so it fits in Georgian too. */
+  staffBadge: string;
   nav: { sites: string; newSite: string; system: string; accounts: string; plans: string; promoCodes: string; newCustomerOffer: string; ads: string; pricing: string; openMenu: string; closeMenu: string; menu: string; skipToContent: string; overview: string; systemStatus: string; emails: string };
   signedInAs: string;
   /** Shared by every admin list: search, filters, the count and paging. */
@@ -912,6 +914,7 @@ export type AdminStrings = {
 
 const en: AdminStrings = {
   brand: "bbloom staff",
+  staffBadge: "Staff",
   nav: { sites: "Sites", newSite: "New site", system: "System", accounts: "Accounts", plans: "Plans", promoCodes: "Discounts", newCustomerOffer: "New customers", ads: "Ads", pricing: "Pricing", openMenu: "Open menu", closeMenu: "Close menu", menu: "Menu", skipToContent: "Skip to content", overview: "Overview", systemStatus: "Status", emails: "Emails" },
   signedInAs: "Signed in as",
   list: {
@@ -2057,6 +2060,7 @@ const en: AdminStrings = {
 
 const ka: AdminStrings = {
   brand: "ბიბლუმის გუნდი",
+  staffBadge: "გუნდი",
   nav: { sites: "საიტები", newSite: "ახალი საიტი", system: "სისტემა", accounts: "ანგარიშები", plans: "პაკეტები", promoCodes: "ფასდაკლებები", newCustomerOffer: "ახალი კლიენტები", ads: "რეკლამა", pricing: "ფასები", openMenu: "მენიუს გახსნა", closeMenu: "მენიუს დახურვა", menu: "მენიუ", skipToContent: "მთავარ შინაარსზე გადასვლა", overview: "მიმოხილვა", systemStatus: "სტატუსი", emails: "ელფოსტა" },
   signedInAs: "შესული ხართ როგორც",
   list: {

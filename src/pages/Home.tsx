@@ -80,8 +80,7 @@ export default function Home() {
       <section className="relative overflow-hidden border-b border-ink-100 bg-ink-50/40">
         <div className="container-page grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-28">
           <div className="animate-rise">
-            <span className="eyebrow">{t.hero.eyebrow}</span>
-            <h1 className="mt-5 text-[2rem] font-extrabold leading-[1.1] tracking-tight text-ink-900 sm:text-5xl lg:text-6xl">
+            <h1 className="text-[2rem] font-extrabold leading-[1.1] tracking-tight text-ink-900 sm:text-5xl lg:text-6xl">
               {t.hero.titleLine1}
               <br />
               <span className="text-bloom-600">{t.hero.titleLine2}</span>
@@ -118,7 +117,7 @@ export default function Home() {
 
       <section className="bg-ink-50/50 py-16 sm:py-20">
         <div className="container-page">
-          <SectionHeading eyebrow={t.servicesSection.eyebrow} title={t.servicesSection.title} />
+          <SectionHeading title={t.servicesSection.title} />
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {t.services.slice(0, 3).map((service) => (
               <ServiceCard key={service.slug} service={service} />
@@ -133,7 +132,7 @@ export default function Home() {
       </section>
 
       <section className="container-page py-16 sm:py-20">
-        <SectionHeading eyebrow={t.process.eyebrow} title={t.process.title} />
+        <SectionHeading title={t.process.title} />
         <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {t.steps.map((step) => (
             <li key={step.number} className="card p-6">
@@ -148,7 +147,7 @@ export default function Home() {
       </section>
 
       <section className="container-page py-16 sm:py-20">
-        <SectionHeading eyebrow={t.faqSection.eyebrow} title={t.faqSection.title} />
+        <SectionHeading title={t.faqSection.title} />
         <div className="mt-12">
           <FaqAccordion items={t.faqs} />
         </div>
