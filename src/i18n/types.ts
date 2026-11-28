@@ -49,6 +49,8 @@ export type Legal = {
 export type TemplateCopy = { name: string; tagline: string; description: string }
 
 export type Dict = {
+  /** The wordmark beside the logo: the name in this language's own letters. */
+  brandName: string
   meta: { title: string; description: string }
   nav: {
     services: string

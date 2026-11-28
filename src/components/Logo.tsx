@@ -1,4 +1,12 @@
+import { useI18n } from '../i18n'
+
+/**
+ * The mark and the wordmark. The wordmark is the name in the reader's own
+ * letters: "bbloom" in English, "ბიბლუმი" in Georgian. It is marked
+ * translate="no" so a browser's translation leaves the name alone.
+ */
 export default function Logo({ className = '' }: { className?: string }) {
+  const { t } = useI18n()
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-bloom-500 to-bloom-700 text-white shadow-lg shadow-bloom-600/25">
@@ -11,7 +19,9 @@ export default function Logo({ className = '' }: { className?: string }) {
           <path d="M12 15v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
       </span>
-      <span className="text-xl font-extrabold tracking-tight text-ink-900">bbloom</span>
+      <span className="text-xl font-extrabold tracking-tight text-ink-900" translate="no">
+        {t.brandName}
+      </span>
     </span>
   )
 }

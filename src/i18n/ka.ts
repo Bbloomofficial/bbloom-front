@@ -2,6 +2,7 @@ import type { Dict } from './types'
 import { legal } from './legal.ka'
 
 export const ka: Dict = {
+  brandName: 'ბიბლუმი',
   meta: {
     title: 'ბიბლუმი - გაზარდე შენი ბიზნესი',
     description:

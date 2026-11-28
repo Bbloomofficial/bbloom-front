@@ -2,6 +2,7 @@ import type { Dict } from './types'
 import { legal } from './legal.en'
 
 export const en: Dict = {
+  brandName: 'bbloom',
   meta: {
     title: 'bbloom - Grow your business',
     description:
