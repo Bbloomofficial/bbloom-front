@@ -294,7 +294,7 @@ A pink rounded square (`bg-gradient-to-br from-bloom-500 to-bloom-700`,
 `rounded-xl`, a pink shadow) holding a white four-petal flower on a stem,
 followed by the word **bbloom** in lower case, `font-extrabold tracking-tight`.
 The component is `src/components/Logo.tsx`; the app icon is
-`brand/app-icon-1024.png`. The name is always written in lower case.
+`brand/app-icon-1024.png`. The wordmark is the name in the reader's language: **bbloom** in English, always lower case, and **ბიბლუმი** in Georgian (`brandName` in the marketing dictionaries).
 
 ## 8. Words on screen
 
