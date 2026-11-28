@@ -10,7 +10,7 @@ site from its template's theme, through the `--site-*` properties in
 `src/site/site.css`. Never use BBloom's colours, fonts or components on a
 client's site, and never use `--site-*` tokens in the shells.
 
-## 0. This is a new design, being rolled out
+## 0. The current design
 
 This file describes the design approved in November 2026: a refresh guided
 by the principles of Airbnb's design system (one sparing accent, neutral greys,
@@ -18,8 +18,8 @@ modest type, soft but not pill-shaped controls, one shadow). BBloom keeps its ow
 pink, logo and fonts; nothing is copied from Airbnb's look. The approved mock-ups
 are the "BBloom design refresh: now vs proposed" canvas.
 
-The code catches up in steps. Until a surface is marked done, it still looks
-the old way, and the old values are in that surface's code and `src/index.css`.
+The rollout is finished: every shell now follows this file. The table below
+records the steps it took.
 
 | Step | What changes | Status |
 | --- | --- | --- |
@@ -27,11 +27,10 @@ the old way, and the old values are in that surface's code and `src/index.css`.
 | 2 | Staff admin: labels, tables, chips, tabs, stat tiles | Done |
 | 3 | Client dashboard | Done |
 | 4 | Marketing site | Done |
-| 5 | Anonymous editor | Not started |
+| 5 | Anonymous editor | Done |
 
-**New work follows this file, not the old look.** When a value here and
-`src/index.css` disagree, step 1 hasn't landed yet: build with the token names
-here, and add any that don't exist yet in the same change.
+**New work follows this file.** When a value here and `src/index.css`
+disagree, one of them is wrong: fix whichever is, in the same change.
 
 ## 1. Character
 
