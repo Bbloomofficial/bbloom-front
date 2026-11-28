@@ -90,7 +90,6 @@ export type Dict = {
    */
   whatsapp: { label: string }
   hero: {
-    eyebrow: string
     titleLine1: string
     titleLine2: string
     subtitle: string
@@ -108,10 +107,9 @@ export type Dict = {
     description: string
     items: { title: string; body: string }[]
   }
-  servicesSection: { eyebrow: string; title: string; seeAll: string }
-  process: { eyebrow: string; title: string; pageTitle: string }
+  servicesSection: { title: string; seeAll: string }
+  process: { title: string; pageTitle: string }
   faqSection: {
-    eyebrow: string
     title: string
     beforeYouAsk: string
     pricingQuestions: string
@@ -125,9 +123,8 @@ export type Dict = {
     pricingTitle: string
     pricingDescription: string
   }
-  servicesPage: { eyebrow: string; title: string; description: string }
+  servicesPage: { title: string; description: string }
   pricingPage: {
-    eyebrow: string
     title: string
     description: string
     freeTierIntro: string
@@ -157,7 +154,6 @@ export type Dict = {
     note: string
   }
   templatesPage: {
-    eyebrow: string
     title: string
     description: string
     filterAll: string
@@ -175,17 +171,14 @@ export type Dict = {
   }
 
   aboutPage: {
-    eyebrow: string
     title: string
     description: string
     storyTitle: string
     story: string[]
-    valuesEyebrow: string
     valuesTitle: string
     values: { title: string; body: string }[]
   }
   contactPage: {
-    eyebrow: string
     title: string
     description: string
     detailsTitle: string
@@ -194,7 +187,7 @@ export type Dict = {
     hoursLabel: string
     hours: string
   }
-  notFound: { eyebrow: string; title: string; body: string; cta: string }
+  notFound: { title: string; body: string; cta: string }
   footer: {
     blurb: string
     servicesTitle: string

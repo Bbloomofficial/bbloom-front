@@ -11,7 +11,7 @@ export default function Contact() {
     <>
       <section className="border-b border-ink-100 bg-ink-50/50 py-16 sm:py-20">
         <div className="container-page">
-          <SectionHeading eyebrow={c.eyebrow} title={c.title} description={c.description} />
+          <SectionHeading title={c.title} description={c.description} />
         </div>
       </section>
 

@@ -12,7 +12,6 @@ export default function Services() {
       <section className="border-b border-ink-100 bg-ink-50/50 py-16 sm:py-20">
         <div className="container-page">
           <SectionHeading
-            eyebrow={t.servicesPage.eyebrow}
             title={t.servicesPage.title}
             description={t.servicesPage.description}
           />
@@ -29,7 +28,7 @@ export default function Services() {
 
       <section className="bg-ink-50/50 py-16 sm:py-20">
         <div className="container-page">
-          <SectionHeading eyebrow={t.process.eyebrow} title={t.process.pageTitle} />
+          <SectionHeading title={t.process.pageTitle} />
           <ol className="mx-auto mt-12 max-w-3xl space-y-4">
             {t.steps.map((step) => (
               <li
@@ -50,7 +49,7 @@ export default function Services() {
       </section>
 
       <section className="container-page py-16 sm:py-20">
-        <SectionHeading eyebrow={t.faqSection.eyebrow} title={t.faqSection.beforeYouAsk} />
+        <SectionHeading title={t.faqSection.beforeYouAsk} />
         <div className="mt-12">
           <FaqAccordion items={t.faqs} />
         </div>
