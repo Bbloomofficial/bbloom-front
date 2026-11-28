@@ -52,7 +52,7 @@ export default function TryStart() {
   return (
     <div className="container-page py-12 sm:py-16">
       <div className="mx-auto max-w-2xl text-center">
-        <h1 className="text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">
+        <h1 className="text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">
           {t.galleryTitle}
         </h1>
         <p className="mt-4 text-base leading-relaxed text-ink-600">
@@ -65,14 +65,14 @@ export default function TryStart() {
             there is something worth keeping. */}
         <p className="mt-2 text-sm text-ink-500">
           {t.planHint}{" "}
-          <Link to="/pricing" className="font-semibold text-bloom-600 hover:underline">
+          <Link to="/pricing" className="font-semibold text-ink-900 underline underline-offset-2">
             {t.planHintLink}
           </Link>
         </p>
       </div>
 
       {resumable ? (
-        <div className="mx-auto mt-10 flex max-w-2xl flex-col gap-3 rounded-2xl border border-tint-strong bg-tint p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto mt-10 flex max-w-2xl flex-col gap-3 rounded-2xl border border-ink-200 bg-ink-50 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-bold text-ink-900">{t.resume}</p>
             <p className="mt-1 text-sm text-ink-600">{t.resumeBody}</p>
@@ -118,7 +118,7 @@ export default function TryStart() {
       {groups.map(({ category, templates: group }) => (
         <section key={category} className="mt-12">
           {groups.length > 1 ? (
-            <h2 className="text-sm font-bold uppercase tracking-wide text-ink-400">
+            <h2 className="text-sm font-semibold text-ink-600">
               {t.categories[category] ?? category}
             </h2>
           ) : null}
