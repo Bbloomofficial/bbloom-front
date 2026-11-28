@@ -21,10 +21,12 @@ import {
 import { adminStrings } from "../strings";
 
 /**
- * Pages given the whole width of the window rather than the usual reading
- * width: tables with more columns than that width holds.
+ * The admin uses the whole width of the window beside the sidebar. It is a
+ * working tool full of tables and panels, not a page to read, so the marketing
+ * site's reading width only left most of a wide screen empty. Paragraphs keep
+ * their own `max-w-*` where long lines would be hard to read.
  */
-const WIDE_PAGES = [adminPath("/ads/campaigns")];
+const PAGE_EDGES = "w-full px-5 sm:px-8";
 
 type Tab = { to: string; label: string };
 
@@ -374,16 +376,14 @@ export default function Layout({ children }: { children: ReactNode }) {
         <main
           id="admin-main"
           tabIndex={-1}
-          className={`flex-1 scroll-mt-14 py-8 focus:outline-none lg:scroll-mt-0 sm:py-10 ${
-            WIDE_PAGES.includes(pathname) ? "w-full px-5 sm:px-8" : "container-page"
-          }`}
+          className={`flex-1 scroll-mt-14 py-8 focus:outline-none lg:scroll-mt-0 sm:py-10 ${PAGE_EDGES}`}
         >
           {tabs && <SectionTabs tabs={tabs} pathname={pathname} />}
           {children}
         </main>
 
         <footer className="border-t border-ink-100 py-6">
-          <div className="container-page flex flex-wrap items-center justify-end gap-3 text-xs text-ink-400">
+          <div className={`${PAGE_EDGES} flex flex-wrap items-center justify-end gap-3 text-xs text-ink-400`}>
             <a href={marketingHome()} className="font-semibold hover:text-bloom-600">
               {t.backToBbloom}
             </a>

@@ -135,7 +135,7 @@ export default function MailAlert() {
 
   return (
     <div role="alert" className={`border-b ${tone}`}>
-      <div className="container-page flex flex-wrap items-center gap-x-3 gap-y-1 py-3">
+      <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 px-5 py-3 sm:px-8">
         <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${dot}`} />
         <p className={`text-sm font-bold ${text}`}>
           {broken
