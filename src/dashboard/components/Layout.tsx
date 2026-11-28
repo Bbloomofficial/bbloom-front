@@ -97,7 +97,7 @@ function BackToSite({ label }: { label: string }) {
     // `text-sm gap-3 px-3` it gets ellipsised. Keep the label naming bbloom.ge
     // rather than shortening it — „მთავარი გვერდი" would collide with „გვერდი",
     // which is this panel's word for the *site's* page editor.
-    "flex w-full items-center gap-2 rounded-xl border border-ink-100 bg-control px-2 py-2.5 text-[13px] font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 active:scale-95";
+    "flex w-full items-center gap-2 rounded-xl border border-ink-100 bg-control px-2 py-2.5 text-[13px] font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 motion-safe:active:scale-95";
   const inner = (
     <>
       <NavIcon name="exit" className="h-4 w-4" />
@@ -427,7 +427,7 @@ export default function Layout({
           <button
             type="button"
             onClick={signOut}
-            className="ms-auto rounded-xl border border-ink-100 bg-control px-3 py-2 text-sm font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 active:scale-95"
+            className="ms-auto rounded-xl border border-ink-100 bg-control px-3 py-2 text-sm font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 motion-safe:active:scale-95"
           >
             {t.signOut}
           </button>
@@ -454,7 +454,7 @@ export default function Layout({
             onClick={() => setDrawer(true)}
             aria-label={t.nav.menu}
             aria-expanded={drawer}
-            className="rounded-xl border border-ink-100 bg-control p-2.5 text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 active:scale-95"
+            className="rounded-xl border border-ink-100 bg-control p-2.5 text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 motion-safe:active:scale-95"
           >
             <svg
               viewBox="0 0 20 20"

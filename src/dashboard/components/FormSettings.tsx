@@ -160,8 +160,8 @@ function FormSwitch({
           }`}
         >
           <span
-            className={`absolute top-1 h-5 w-5 rounded-full bg-white transition-all ${
-              on ? "start-6" : "start-1"
+            className={`absolute start-1 top-1 h-5 w-5 rounded-full bg-white transition-transform ${
+              on ? "translate-x-5 rtl:-translate-x-5" : ""
             }`}
           />
         </button>

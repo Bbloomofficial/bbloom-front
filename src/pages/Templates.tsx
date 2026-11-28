@@ -18,12 +18,12 @@ function TemplateCard({ template }: { template: SiteTemplate }) {
   const tier = t.templatesPage.tiers[template.tier] ?? template.tier
 
   return (
-    <article className="group flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] border border-ink-100 bg-surface transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-bloom-600/10">
+    <article className="group flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] border border-ink-100 bg-surface transition motion-safe:hover:-translate-y-1 hover:shadow-2xl hover:shadow-bloom-600/10">
       <div className="relative aspect-16/10 overflow-hidden bg-ink-50">
         <TemplateThumb
           template={template}
           alt={t.templatesPage.previewAlt.replace('{name}', name)}
-          className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+          className="h-full w-full object-cover object-top transition duration-500 motion-safe:group-hover:scale-[1.03]"
         />
         {template.flagship && (
           <span className="absolute start-4 top-4 rounded-full bg-bloom-600 px-3 py-1 text-xs font-bold text-white shadow-lg">

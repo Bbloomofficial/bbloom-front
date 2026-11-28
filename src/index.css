@@ -286,6 +286,12 @@
   the buttons look broken rather than calm.
 */
 @media (prefers-reduced-motion: reduce) {
+  /* The entrance and the floating decoration are motion and nothing else. */
+  .animate-rise,
+  .animate-float-slow {
+    animation: none;
+  }
+
   :is(.btn, .btn-primary, .btn-secondary):hover:not(:disabled),
   :is(.btn, .btn-primary, .btn-secondary):active:not(:disabled),
   .icon-button:active:not(:disabled) {

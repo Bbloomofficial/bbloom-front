@@ -155,7 +155,7 @@ export default function Navbar() {
               {signedIn ? (
                 <Link
                   to={dashPath()}
-                  className="col-span-2 rounded-xl border border-ink-100 bg-control px-4 py-3 text-center text-sm font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 active:scale-95"
+                  className="col-span-2 rounded-xl border border-ink-100 bg-control px-4 py-3 text-center text-sm font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 motion-safe:active:scale-95"
                 >
                   {t.nav.dashboard}
                 </Link>
@@ -163,13 +163,13 @@ export default function Navbar() {
                 <>
                   <AuthLink
                     to="/login"
-                    className="rounded-xl border border-ink-100 bg-control px-4 py-3 text-center text-sm font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 active:scale-95"
+                    className="rounded-xl border border-ink-100 bg-control px-4 py-3 text-center text-sm font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 motion-safe:active:scale-95"
                   >
                     {t.nav.signIn}
                   </AuthLink>
                   <AuthLink
                     to="/register"
-                    className="rounded-xl border border-ink-100 bg-control px-4 py-3 text-center text-sm font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 active:scale-95"
+                    className="rounded-xl border border-ink-100 bg-control px-4 py-3 text-center text-sm font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 motion-safe:active:scale-95"
                   >
                     {t.nav.register}
                   </AuthLink>

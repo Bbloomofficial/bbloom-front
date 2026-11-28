@@ -7,7 +7,7 @@ export default function ServiceCard({ service }: { service: Service }) {
   return (
     <article className="card group flex flex-col">
       <span
-        className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition group-hover:scale-110 ${tileClassName}`}
+        className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition motion-safe:group-hover:scale-110 ${tileClassName}`}
         style={tileStyle}
       >
         <Icon className="h-6 w-6" />

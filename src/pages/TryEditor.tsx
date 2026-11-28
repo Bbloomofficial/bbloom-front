@@ -1084,7 +1084,7 @@ export default function TryEditor() {
                 </h2>
                 <div className="h-2 overflow-hidden rounded-full bg-ink-100">
                   <div
-                    className="h-full rounded-full bg-bloom-500 transition-all"
+                    className="h-full rounded-full bg-bloom-500 transition-[width]"
                     style={{
                       width: `${Math.round(save.progress.ratio * 100)}%`,
                     }}
