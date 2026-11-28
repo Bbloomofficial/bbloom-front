@@ -76,6 +76,8 @@ export type Dict = {
     closeMenu: string
     /** Dismisses the sign-in dialog. */
     close: string
+    /** The first link on every page, shown only to keyboard users. */
+    skipToContent: string
     home: string
   }
   theme: { toLight: string; toDark: string }

@@ -210,6 +210,8 @@ export default function Team() {
                 {t.team.member}
               </label>
               <input
+                autoComplete="off"
+                spellCheck={false}
                 id="invite-email"
                 type="email"
                 required

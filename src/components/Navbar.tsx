@@ -38,6 +38,9 @@ export default function Navbar() {
         scrolled ? 'border-b border-ink-100 bg-canvas/85 backdrop-blur-xl' : 'bg-transparent'
       }`}
     >
+      <a href="#main" className="sr-only rounded-full border border-ink-100 bg-surface px-4 py-2 text-sm font-semibold text-ink-900 shadow-lg focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-[200] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-500 focus:px-4 focus:py-2">
+        {t.nav.skipToContent}
+      </a>
       <div className="container-page flex h-18 items-center justify-between gap-3 py-4">
         <Link to="/" aria-label={t.nav.home}>
           <Logo />
@@ -152,7 +155,7 @@ export default function Navbar() {
               {signedIn ? (
                 <Link
                   to={dashPath()}
-                  className="col-span-2 rounded-xl border border-ink-100 bg-control px-4 py-3 text-center text-sm font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 active:scale-95"
+                  className="col-span-2 rounded-xl border border-ink-100 bg-control px-4 py-3 text-center text-sm font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 motion-safe:active:scale-95"
                 >
                   {t.nav.dashboard}
                 </Link>
@@ -160,13 +163,13 @@ export default function Navbar() {
                 <>
                   <AuthLink
                     to="/login"
-                    className="rounded-xl border border-ink-100 bg-control px-4 py-3 text-center text-sm font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 active:scale-95"
+                    className="rounded-xl border border-ink-100 bg-control px-4 py-3 text-center text-sm font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 motion-safe:active:scale-95"
                   >
                     {t.nav.signIn}
                   </AuthLink>
                   <AuthLink
                     to="/register"
-                    className="rounded-xl border border-ink-100 bg-control px-4 py-3 text-center text-sm font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 active:scale-95"
+                    className="rounded-xl border border-ink-100 bg-control px-4 py-3 text-center text-sm font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 motion-safe:active:scale-95"
                   >
                     {t.nav.register}
                   </AuthLink>

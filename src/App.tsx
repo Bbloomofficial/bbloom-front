@@ -120,7 +120,7 @@ function MarketingApp() {
           the page behind it back to the top and lose the visitor's place. */}
       <ScrollToTop path={background.pathname} />
       <Navbar />
-      <main className="flex-1">
+      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <Routes location={background}>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { API_BASE } from "../../api/http";
 import type { FieldSchema, SiteLanguage } from "../api/types";
 import type { EditorStrings } from "./strings";
@@ -80,6 +80,8 @@ function MediaThumb({ src, alt }: { src: string; alt: string }) {
     <img
       src={src}
       alt={alt}
+      width={112}
+      height={80}
       className="h-20 w-28 shrink-0 rounded-lg border border-ink-100 bg-ink-50 object-cover"
       loading="lazy"
       decoding="async"
@@ -263,6 +265,11 @@ function Field({
   depth: number;
   path: string;
 }) {
+  // Ids tie the visible name and hint to the control, so a screen reader
+  // announces "Title, text box" rather than an anonymous box. Called before
+  // the early return below, as hooks must be.
+  const id = useId();
+  const helpId = `${id}-help`;
   const raw = content[field.key];
   const value = readValue(field, raw, ctx.editLang);
   const name = label(field, ctx.uiLang);
@@ -296,8 +303,16 @@ function Field({
     );
   }
 
+  // Image and list fields hold several controls of their own, so only a
+  // single native control gets a <label> pointing at it.
+  const native = field.type !== "image" && field.type !== "list";
+  const Heading = native ? "label" : "span";
+  const described = help ? helpId : undefined;
   const heading = (
-    <span className="mb-1.5 flex items-baseline gap-2">
+    <Heading
+      className="mb-1.5 flex items-baseline gap-2"
+      {...(native ? { htmlFor: id } : {})}
+    >
       <span className="text-sm font-semibold text-ink-700">{name}</span>
       {field.localized ? (
         <span className="rounded bg-ink-50 px-1.5 py-0.5 text-[10px] font-bold uppercase text-ink-400">
@@ -305,7 +320,7 @@ function Field({
         </span>
       ) : null}
       {field.required ? <span className="text-xs text-red-500">*</span> : null}
-    </span>
+    </Heading>
   );
 
   let control: React.ReactNode;
@@ -335,6 +350,8 @@ function Field({
     case "select":
       control = (
         <select
+          id={id}
+          aria-describedby={described}
           value={asString(value)}
           onChange={(event) => set(event.target.value)}
           className={inputClass}
@@ -351,6 +368,9 @@ function Field({
     case "number":
       control = (
         <input
+          autoComplete="off"
+          id={id}
+          aria-describedby={described}
           type="number"
           value={asString(value)}
           onChange={(event) =>
@@ -364,6 +384,9 @@ function Field({
     case "richtext":
       control = (
         <textarea
+          autoComplete="off"
+          id={id}
+          aria-describedby={described}
           rows={field.type === "richtext" ? 6 : 3}
           value={asString(value)}
           onChange={(event) => set(event.target.value)}
@@ -374,6 +397,10 @@ function Field({
     default:
       control = (
         <input
+          autoComplete="off"
+          spellCheck={field.type === "link" ? false : undefined}
+          id={id}
+          aria-describedby={described}
           type={field.type === "link" ? "url" : "text"}
           value={asString(value)}
           onChange={(event) => set(event.target.value)}
@@ -387,7 +414,7 @@ function Field({
       {heading}
       {control}
       {help && field.type !== "list" ? (
-        <p className="mt-1 text-xs text-ink-400">{help}</p>
+        <p id={helpId} className="mt-1 text-xs text-ink-400">{help}</p>
       ) : null}
     </div>
   );

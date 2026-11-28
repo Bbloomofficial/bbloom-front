@@ -102,6 +102,9 @@ function FieldInput({
             <img
               src={value}
               alt=""
+              width={80}
+              height={56}
+              loading="lazy"
               className="h-14 w-20 shrink-0 rounded-lg border border-ink-100 bg-ink-50 object-cover"
             />
           ) : null}
@@ -123,6 +126,7 @@ function FieldInput({
       {label}
       {field.kind === "textarea" ? (
         <textarea
+          autoComplete="off"
           id={domId}
           className={`${inputClass} mt-1.5 min-h-24`}
           value={value}
@@ -130,6 +134,7 @@ function FieldInput({
         />
       ) : (
         <input
+          autoComplete="off"
           id={domId}
           className={`${inputClass} mt-1.5`}
           value={value}
@@ -544,6 +549,7 @@ export default function TryEditor() {
               {t.businessName}
             </span>
             <input
+              autoComplete="off"
               className={`${inputClass} mt-1.5`}
               value={draft.businessName}
               placeholder={preview.site.businessName}
@@ -876,7 +882,7 @@ export default function TryEditor() {
       ) : null}
 
       {save.phase !== "idle" ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-900/40 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-contrast/60 p-4">
           <div className="w-full max-w-md rounded-2xl border border-ink-100 bg-canvas p-6 shadow-xl">
             {save.phase === "signedIn" ? (
               <div className="flex flex-col gap-3">
@@ -974,6 +980,7 @@ export default function TryEditor() {
                       {t.fullName}
                     </span>
                     <input
+                      autoComplete="name"
                       name="fullName"
                       required
                       className={`${inputClass} mt-1.5`}
@@ -986,6 +993,7 @@ export default function TryEditor() {
                     {t.email}
                   </span>
                   <input
+                    spellCheck={false}
                     name="email"
                     type="email"
                     required
@@ -1084,7 +1092,7 @@ export default function TryEditor() {
                 </h2>
                 <div className="h-2 overflow-hidden rounded-full bg-ink-100">
                   <div
-                    className="h-full rounded-full bg-bloom-500 transition-all"
+                    className="h-full rounded-full bg-bloom-500 transition-[width]"
                     style={{
                       width: `${Math.round(save.progress.ratio * 100)}%`,
                     }}

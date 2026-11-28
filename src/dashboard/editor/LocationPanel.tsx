@@ -89,6 +89,7 @@ export function LocationPanel({
           {t.locationAddress}
         </span>
         <input
+          autoComplete="off"
           className={inputClass}
           value={address}
           onChange={(event) => {
@@ -103,6 +104,8 @@ export function LocationPanel({
           {t.locationMapUrl}
         </span>
         <input
+          autoComplete="off"
+          spellCheck={false}
           className={inputClass}
           value={mapUrl}
           dir="ltr"
@@ -122,7 +125,7 @@ export function LocationPanel({
           type="button"
           onClick={() => void submit()}
           disabled={!dirty || saving}
-          className="inline-flex min-h-11 items-center rounded-xl border border-ink-100 bg-surface px-3 py-2 text-sm font-semibold text-ink-900 transition hover:border-bloom-300 hover:text-bloom-600 active:scale-95 disabled:opacity-40 lg:min-h-0"
+          className="inline-flex min-h-11 items-center rounded-xl border border-ink-100 bg-surface px-3 py-2 text-sm font-semibold text-ink-900 transition hover:border-bloom-300 hover:text-bloom-600 motion-safe:active:scale-95 disabled:opacity-40 lg:min-h-0"
         >
           {saving ? t.saving : t.save}
         </button>

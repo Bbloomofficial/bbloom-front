@@ -160,7 +160,11 @@ export default function Ads() {
       </h1>
       <p className="mt-1 max-w-2xl text-sm text-ink-600">{t.subtitle}</p>
 
-      {list.error && <p className="mt-6 text-sm text-ink-500">{t.loadFailed}</p>}
+      {list.error && (
+        <p className="mt-6 text-sm text-ink-500" role="alert">
+          {t.loadFailed}
+        </p>
+      )}
 
       {allowance &&
         (allowance.allowed ? <Allowance allowance={allowance} /> : <Upsell />)}

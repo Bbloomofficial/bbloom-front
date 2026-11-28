@@ -509,6 +509,7 @@ export default function VerifyCodeForm({
       <div className="mt-2 grid max-w-xs grid-cols-6 gap-1.5 sm:gap-2" dir="ltr">
         {digits.map((digit, index) => (
           <input
+            spellCheck={false}
             key={index}
             id={`verify-code-${index}`}
             ref={(node) => {

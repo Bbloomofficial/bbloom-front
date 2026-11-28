@@ -97,7 +97,7 @@ function BackToSite({ label }: { label: string }) {
     // `text-sm gap-3 px-3` it gets ellipsised. Keep the label naming bbloom.ge
     // rather than shortening it — „მთავარი გვერდი" would collide with „გვერდი",
     // which is this panel's word for the *site's* page editor.
-    "flex w-full items-center gap-2 rounded-xl border border-ink-100 bg-control px-2 py-2.5 text-[13px] font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 active:scale-95";
+    "flex w-full items-center gap-2 rounded-xl border border-ink-100 bg-control px-2 py-2.5 text-[13px] font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 motion-safe:active:scale-95";
   const inner = (
     <>
       <NavIcon name="exit" className="h-4 w-4" />
@@ -427,7 +427,7 @@ export default function Layout({
           <button
             type="button"
             onClick={signOut}
-            className="ms-auto rounded-xl border border-ink-100 bg-control px-3 py-2 text-sm font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 active:scale-95"
+            className="ms-auto rounded-xl border border-ink-100 bg-control px-3 py-2 text-sm font-semibold text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 motion-safe:active:scale-95"
           >
             {t.signOut}
           </button>
@@ -438,6 +438,9 @@ export default function Layout({
 
   return (
     <div className="min-h-screen bg-sunken lg:flex">
+      <a href="#dash-main" className="sr-only rounded-full border border-ink-100 bg-surface px-4 py-2 text-sm font-semibold text-ink-900 shadow-lg focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-[200] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-500 focus:px-4 focus:py-2">
+        {t.nav.skipToContent}
+      </a>
       {/* The sidebar scrolls on its own so a long website list cannot push the
           navigation off the bottom of a short window. */}
       <aside className="sticky top-0 z-40 hidden h-screen w-64 shrink-0 border-e border-ink-100 bg-surface lg:block">
@@ -451,7 +454,7 @@ export default function Layout({
             onClick={() => setDrawer(true)}
             aria-label={t.nav.menu}
             aria-expanded={drawer}
-            className="rounded-xl border border-ink-100 bg-control p-2.5 text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 active:scale-95"
+            className="rounded-xl border border-ink-100 bg-control p-2.5 text-ink-600 transition hover:border-bloom-300 hover:bg-tint hover:text-bloom-600 motion-safe:active:scale-95"
           >
             <svg
               viewBox="0 0 20 20"
@@ -478,7 +481,7 @@ export default function Layout({
             type="button"
             aria-label={t.close}
             onClick={() => setDrawer(false)}
-            className="absolute inset-0 h-full w-full bg-ink-900/40"
+            className="absolute inset-0 h-full w-full bg-contrast/60"
           />
           <div className="absolute inset-y-0 start-0 w-72 max-w-[85vw] border-e border-ink-100 bg-surface shadow-xl">
             {sidebar}
@@ -489,7 +492,7 @@ export default function Layout({
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         {active && <SiteTabs site={active} />}
 
-        <main className="container-page flex-1 space-y-6 py-8 sm:py-10">
+        <main id="dash-main" tabIndex={-1} className="container-page flex-1 space-y-6 py-8 focus:outline-none sm:py-10">
           {/*
             The banner goes first once there is a website, because from that point
             on it explains a live restriction: the publish button is refusing, and

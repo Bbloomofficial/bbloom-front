@@ -93,6 +93,7 @@ export function ContactSettings({
               {t.phone}
             </span>
             <input
+              autoComplete="off"
               className={inputClass}
               value={phone}
               dir="ltr"
@@ -104,6 +105,8 @@ export function ContactSettings({
               {t.email}
             </span>
             <input
+              autoComplete="off"
+              spellCheck={false}
               className={inputClass}
               type="email"
               value={email}
@@ -118,6 +121,7 @@ export function ContactSettings({
             {t.address}
           </span>
           <input
+            autoComplete="off"
             className={inputClass}
             value={address}
             onChange={(event) => setAddress(event.target.value)}
@@ -129,6 +133,8 @@ export function ContactSettings({
             {t.mapUrl}
           </span>
           <input
+            autoComplete="off"
+            spellCheck={false}
             className={inputClass}
             value={mapUrl}
             dir="ltr"
@@ -145,6 +151,8 @@ export function ContactSettings({
               <label key={key} className="block">
                 <span className="text-xs text-ink-400 capitalize">{key}</span>
                 <input
+                  autoComplete="off"
+                  spellCheck={false}
                   className={inputClass}
                   value={social[key] ?? ""}
                   dir="ltr"
