@@ -38,7 +38,7 @@ export default function Navbar() {
         scrolled ? 'border-b border-ink-100 bg-canvas/85 backdrop-blur-xl' : 'bg-transparent'
       }`}
     >
-      <a href="#main" className="sr-only rounded-full border border-ink-100 bg-surface px-4 py-2 text-sm font-semibold text-ink-900 shadow-lg focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-[200] focus:px-4 focus:py-2">
+      <a href="#main" className="sr-only rounded-full border border-ink-100 bg-surface px-4 py-2 text-sm font-semibold text-ink-900 shadow-lg focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-[200] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-500 focus:px-4 focus:py-2">
         {t.nav.skipToContent}
       </a>
       <div className="container-page flex h-18 items-center justify-between gap-3 py-4">

@@ -438,7 +438,7 @@ export default function Layout({
 
   return (
     <div className="min-h-screen bg-sunken lg:flex">
-      <a href="#dash-main" className="sr-only rounded-full border border-ink-100 bg-surface px-4 py-2 text-sm font-semibold text-ink-900 shadow-lg focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-[200] focus:px-4 focus:py-2">
+      <a href="#dash-main" className="sr-only rounded-full border border-ink-100 bg-surface px-4 py-2 text-sm font-semibold text-ink-900 shadow-lg focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-[200] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-500 focus:px-4 focus:py-2">
         {t.nav.skipToContent}
       </a>
       {/* The sidebar scrolls on its own so a long website list cannot push the
