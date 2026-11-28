@@ -50,7 +50,7 @@ import { dashPath } from "../routes";
  */
 
 const inputClass =
-  "field";
+  "w-full rounded-xl border border-ink-100 bg-surface px-3 py-2 text-sm text-ink-900 outline-none transition focus:border-bloom-400 focus:ring-2 focus:ring-bloom-200";
 
 /** Stable, valid element id for a field, so a click in the preview can focus it. */
 function fieldDomId(sectionKey: string, path: string): string {
@@ -559,7 +559,7 @@ export default function TryEditor() {
 
         <div className="border-b border-ink-100 px-4 py-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[13px] font-semibold text-ink-600">
+            <span className="text-xs font-semibold uppercase tracking-wide text-ink-400">
               {t.sections}
             </span>
             {totalEdits > 0 ? (
@@ -588,7 +588,7 @@ export default function TryEditor() {
                   aria-current={active}
                   className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                     active
-                      ? "bg-ink-50 text-ink-900"
+                      ? "bg-tint text-tint-fg"
                       : "text-ink-500 hover:bg-ink-50 hover:text-ink-900"
                   }`}
                 >
@@ -596,7 +596,7 @@ export default function TryEditor() {
                   {edits > 0 ? (
                     <span
                       aria-label={t.edits}
-                      className="h-1.5 w-1.5 rounded-full bg-ink-900"
+                      className="h-1.5 w-1.5 rounded-full bg-bloom-500"
                     />
                   ) : null}
                 </button>
@@ -750,7 +750,7 @@ export default function TryEditor() {
                       {touched ? (
                         <span
                           aria-label={t.edits}
-                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-ink-900"
+                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-bloom-500"
                         />
                       ) : null}
                     </button>
@@ -807,7 +807,7 @@ export default function TryEditor() {
                 aria-pressed={mode === option}
                 className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                   mode === option
-                    ? "bg-ink-50 text-ink-900"
+                    ? "bg-tint text-tint-fg"
                     : "text-ink-500 hover:text-ink-900"
                 }`}
               >
@@ -824,7 +824,7 @@ export default function TryEditor() {
                 aria-pressed={device === option}
                 className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                   device === option
-                    ? "bg-ink-50 text-ink-900"
+                    ? "bg-tint text-tint-fg"
                     : "text-ink-500 hover:text-ink-900"
                 }`}
               >
@@ -838,7 +838,7 @@ export default function TryEditor() {
             ref={previewRef}
             className={
               device === "mobile"
-                ? "relative mx-auto my-4 w-[390px] max-w-full overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-card"
+                ? "relative mx-auto my-4 w-[390px] max-w-full overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-sm"
                 : "relative min-h-full bg-white"
             }
           >
@@ -877,10 +877,10 @@ export default function TryEditor() {
 
       {save.phase !== "idle" ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink-900/40 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-ink-100 bg-canvas p-6 shadow-card">
+          <div className="w-full max-w-md rounded-2xl border border-ink-100 bg-canvas p-6 shadow-xl">
             {save.phase === "signedIn" ? (
               <div className="flex flex-col gap-3">
-                <h2 className="text-lg font-bold text-ink-900">
+                <h2 className="text-lg font-extrabold text-ink-900">
                   {t.saveSignedInTitle}
                 </h2>
                 <p className="text-sm text-ink-600">
@@ -908,7 +908,7 @@ export default function TryEditor() {
                   </button>
                   <button
                     type="button"
-                    className="font-semibold text-ink-900 underline underline-offset-4"
+                    className="font-semibold text-bloom-600 underline-offset-4 transition hover:text-bloom-700 hover:underline"
                     onClick={() => setSave({ phase: "form", mode: "signin" })}
                   >
                     {t.useAnother}
@@ -919,7 +919,7 @@ export default function TryEditor() {
 
             {save.phase === "confirm" ? (
               <div className="flex flex-col gap-3">
-                <h2 className="text-lg font-bold text-ink-900">
+                <h2 className="text-lg font-extrabold text-ink-900">
                   {t.confirmTitle}
                 </h2>
                 <p className="text-sm text-ink-600">{t.confirmBody}</p>
@@ -963,7 +963,7 @@ export default function TryEditor() {
 
             {save.phase === "form" ? (
               <form onSubmit={onSubmitAccount} className="flex flex-col gap-3">
-                <h2 className="text-lg font-bold text-ink-900">
+                <h2 className="text-lg font-extrabold text-ink-900">
                   {t.saveTitle}
                 </h2>
                 <p className="text-sm text-ink-600">{t.saveBody}</p>
@@ -1062,7 +1062,7 @@ export default function TryEditor() {
                   </button>
                   <button
                     type="button"
-                    className="font-semibold text-ink-900 underline underline-offset-4"
+                    className="font-semibold text-bloom-600 underline-offset-4 transition hover:text-bloom-700 hover:underline"
                     onClick={() =>
                       setSave({
                         phase: "form",
@@ -1079,12 +1079,12 @@ export default function TryEditor() {
 
             {save.phase === "working" ? (
               <div className="flex flex-col gap-3 text-center">
-                <h2 className="text-lg font-bold text-ink-900">
+                <h2 className="text-lg font-extrabold text-ink-900">
                   {t.working}
                 </h2>
                 <div className="h-2 overflow-hidden rounded-full bg-ink-100">
                   <div
-                    className="h-full rounded-full bg-ink-900 transition-[width]"
+                    className="h-full rounded-full bg-bloom-500 transition-all"
                     style={{
                       width: `${Math.round(save.progress.ratio * 100)}%`,
                     }}
@@ -1104,7 +1104,7 @@ export default function TryEditor() {
 
             {save.phase === "done" ? (
               <div className="flex flex-col gap-3">
-                <h2 className="text-lg font-bold text-ink-900">
+                <h2 className="text-lg font-extrabold text-ink-900">
                   {save.publishError ? t.saveTitle : t.doneTitle}
                 </h2>
                 <p className="text-sm text-ink-600">
