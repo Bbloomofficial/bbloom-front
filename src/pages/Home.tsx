@@ -73,14 +73,19 @@ function HeroShowcase() {
 }
 
 export default function Home() {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
+
+  // Georgian letters run much wider than Latin ones: at the English size each
+  // half of the Georgian title broke onto two lines, a four-line wall beside
+  // the showcase. One step smaller keeps it to the two lines it is written as.
+  const titleSize = locale === 'ka' ? 'sm:text-5xl lg:text-[2.75rem]' : 'sm:text-5xl lg:text-6xl'
 
   return (
     <>
       <section className="relative overflow-hidden border-b border-ink-100 bg-ink-50/40">
         <div className="container-page grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-28">
           <div className="animate-rise">
-            <h1 className="text-[2rem] font-extrabold leading-[1.1] tracking-tight text-ink-900 sm:text-5xl lg:text-6xl">
+            <h1 className={`text-[2rem] font-extrabold leading-[1.1] tracking-tight text-ink-900 ${titleSize}`}>
               {t.hero.titleLine1}
               <br />
               <span className="text-bloom-600">{t.hero.titleLine2}</span>
