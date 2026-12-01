@@ -124,7 +124,7 @@ export default function Footer() {
       <div className="border-t border-ink-100">
         <div className="container-page flex flex-col items-center justify-between gap-3 py-6 text-xs text-ink-400 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} bbloom. {t.footer.rights}
+            © {new Date().getFullYear()} {t.brandName}. {t.footer.rights}
           </p>
           <p>{t.footer.tagline}</p>
         </div>

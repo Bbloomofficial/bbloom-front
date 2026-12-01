@@ -123,7 +123,7 @@ export const en: Dict = {
     contactUs: 'Contact us',
     loading: 'Loading plans…',
     loadFailed: 'We could not load the plans just now. Please try again shortly.',
-    note: 'Your advertising budget is separate and paid directly to Meta. Contact us if you would like us to build the site for you.',
+    note: 'Advertising runs from BBloom’s own ad account and is included in your plan, so there is no separate bill from Meta. Contact us if you would like us to build the site for you.',
   },
 
   templatesPage: {
@@ -176,7 +176,7 @@ export const en: Dict = {
       },
       {
         title: 'No lock-in',
-        body: 'Your ad accounts, your domain, your website. If you ever leave, you take everything with you.',
+        body: 'Your domain, your website, your text and photos. If you ever leave, you take everything with you.',
       },
       {
         title: 'Honest advice',
