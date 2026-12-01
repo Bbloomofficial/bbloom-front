@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useI18n } from '../i18n'
 
 export default function CtaBand({
@@ -9,6 +9,7 @@ export default function CtaBand({
   description?: string
 }) {
   const { t } = useI18n()
+  const { pathname } = useLocation()
 
   // A soft pink band in the light theme and a dark one in the dark theme. It
   // used to be dark in both, which read as a hole in an otherwise light page.
@@ -29,12 +30,12 @@ export default function CtaBand({
             <Link to="/contact" className="btn-primary w-full sm:w-auto">
               {t.ctaBand.primary}
             </Link>
-            <Link
-              to="/pricing"
-              className="btn-secondary w-full sm:w-auto"
-            >
-              {t.ctaBand.secondary}
-            </Link>
+            {/* On the pricing page itself the link would only reload it. */}
+            {pathname !== '/pricing' && (
+              <Link to="/pricing" className="btn-secondary w-full sm:w-auto">
+                {t.ctaBand.secondary}
+              </Link>
+            )}
           </div>
         </div>
       </div>
