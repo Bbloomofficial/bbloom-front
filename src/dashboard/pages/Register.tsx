@@ -273,6 +273,16 @@ export default function Register() {
           when they come back.
         */}
         <p className="mt-4 border-t border-ink-100 pt-4 text-center text-xs text-ink-500">
+          {t.register.acceptTerms.before}
+          <a
+            href={marketingPage("/terms")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-tint-fg underline hover:no-underline"
+          >
+            {t.register.acceptTerms.link}
+          </a>
+          {t.register.acceptTerms.after}{" "}
           {t.register.privacy.before}
           <a
             href={marketingPage("/privacy")}

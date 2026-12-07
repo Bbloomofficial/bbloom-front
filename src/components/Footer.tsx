@@ -53,6 +53,11 @@ export default function Footer() {
               </Link>
             </li>
             <li>
+              <Link to="/terms" className="hover:text-tint-fg">
+                {t.footer.terms}
+              </Link>
+            </li>
+            <li>
               <Link to="/privacy" className="hover:text-tint-fg">
                 {t.footer.privacy}
               </Link>

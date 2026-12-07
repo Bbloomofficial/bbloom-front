@@ -48,6 +48,7 @@ export type DashboardStrings = {
     skipToContent: string;
   };
   signedInAs: string;
+  termsLink: string;
   privacyLink: string;
   dataDeletionLink: string;
   signOut: string;
@@ -85,6 +86,7 @@ export type DashboardStrings = {
     signIn: string;
     terms: string;
     /** One sentence around a link; split so each language keeps its own word order. */
+    acceptTerms: { before: string; link: string; after: string };
     privacy: { before: string; link: string; after: string };
     confirmTitle: string;
     confirmBody: string;
@@ -657,6 +659,7 @@ const en: DashboardStrings = {
     skipToContent: "Skip to content",
   },
   signedInAs: "Signed in as",
+  termsLink: "Terms",
   privacyLink: "Privacy",
   dataDeletionLink: "Data deletion",
   signOut: "Sign out",
@@ -695,6 +698,11 @@ const en: DashboardStrings = {
     signIn: "Sign in",
     terms:
       "You can edit everything straight away. Your website is free to publish at a bbloom.ge address — you only pay to drop our badge or use your own domain.",
+    acceptTerms: {
+      before: "By creating an account, you accept our ",
+      link: "terms of service",
+      after: ".",
+    },
     privacy: {
       before: "How we handle your data is explained in our ",
       link: "privacy policy",
@@ -1372,6 +1380,7 @@ const ka: DashboardStrings = {
     skipToContent: "მთავარ შინაარსზე გადასვლა",
   },
   signedInAs: "შესული ხართ როგორც",
+  termsLink: "პირობები",
   privacyLink: "კონფიდენციალურობა",
   dataDeletionLink: "მონაცემების წაშლა",
   signOut: "გამოსვლა",
@@ -1410,6 +1419,11 @@ const ka: DashboardStrings = {
     signIn: "შესვლა",
     terms:
       "რედაქტირება მაშინვე შეგიძლიათ. bbloom.ge-ის მისამართზე გამოქვეყნება უფასოა — გადახდა მხოლოდ ჩვენი ნიშნის მოსახსნელად ან საკუთარი დომენისთვის დაგჭირდებათ.",
+    acceptTerms: {
+      before: "ანგარიშის შექმნით ეთანხმებით ჩვენს ",
+      link: "მომსახურების პირობებს",
+      after: ".",
+    },
     privacy: {
       before: "როგორ ვამუშავებთ თქვენს მონაცემებს, ამას ჩვენი ",
       link: "კონფიდენციალურობის პოლიტიკა",

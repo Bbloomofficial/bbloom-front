@@ -212,6 +212,7 @@ export const en: Dict = {
     pricing: 'Pricing',
     templates: 'Templates',
     contact: 'Contact',
+    terms: 'Terms of service',
     privacy: 'Privacy',
     dataDeletion: 'Data deletion',
     rights: 'All rights reserved.',

@@ -42,11 +42,11 @@ function Paragraphs({ lines }: { lines?: string[] }) {
 }
 
 /**
- * A long-form legal page: the privacy policy and the data deletion
- * instructions. Plain on purpose — these are read by people looking for one
+ * A long-form legal page: the terms of service, the privacy policy and the
+ * data deletion instructions. Plain on purpose — these are read by people looking for one
  * specific answer, and by Meta's reviewers checking the page exists.
  */
-export default function LegalPage({ doc }: { doc: keyof Pick<Legal, 'privacy' | 'dataDeletion'> }) {
+export default function LegalPage({ doc }: { doc: keyof Pick<Legal, 'terms' | 'privacy' | 'dataDeletion'> }) {
   const { t } = useI18n()
   const page: LegalDoc = t.legal[doc]
 
