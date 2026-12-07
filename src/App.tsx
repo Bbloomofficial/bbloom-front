@@ -137,6 +137,7 @@ function MarketingApp() {
           />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/terms" element={<LegalPage doc="terms" />} />
           <Route path="/privacy" element={<LegalPage doc="privacy" />} />
           <Route path="/data-deletion" element={<LegalPage doc="dataDeletion" />} />
           <Route path="*" element={<NotFound />} />

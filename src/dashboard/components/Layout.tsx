@@ -529,6 +529,9 @@ export default function Layout({
             {/* Signed-in clients never see the marketing footer, and this is
                 where they would look for what we do with their data. */}
             <span className="flex gap-4">
+              <a href={marketingPage("/terms")} className="hover:text-tint-fg">
+                {t.termsLink}
+              </a>
               <a href={marketingPage("/privacy")} className="hover:text-tint-fg">
                 {t.privacyLink}
               </a>

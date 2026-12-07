@@ -27,7 +27,7 @@ export type LegalDoc = {
 }
 
 /**
- * The privacy policy and data deletion instructions.
+ * The terms of service, the privacy policy and the data deletion instructions.
  *
  * Written against what the system actually stores (see the backend's Flyway
  * migrations) rather than a template, because a policy that lists data we do
@@ -37,6 +37,7 @@ export type LegalDoc = {
 export type Legal = {
   updatedLabel: string
   updated: string
+  terms: LegalDoc
   privacy: LegalDoc
   dataDeletion: LegalDoc
 }
@@ -199,6 +200,7 @@ export type Dict = {
     pricing: string
     templates: string
     contact: string
+    terms: string
     privacy: string
     dataDeletion: string
     rights: string

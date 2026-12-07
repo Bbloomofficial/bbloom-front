@@ -214,6 +214,7 @@ export const ka: Dict = {
     pricing: 'ფასები',
     templates: 'შაბლონები',
     contact: 'კონტაქტი',
+    terms: 'მომსახურების პირობები',
     privacy: 'კონფიდენციალურობა',
     dataDeletion: 'მონაცემების წაშლა',
     rights: 'ყველა უფლება დაცულია.',
