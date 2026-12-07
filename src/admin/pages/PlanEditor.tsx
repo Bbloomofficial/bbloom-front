@@ -59,6 +59,9 @@ function emptyPlan(): PlanUpsertRequest {
     maxTemplateTier: null,
     adImpressionLimit: null,
     adChannels: "",
+    // The one entitlement that starts at nothing: a domain is bought with
+    // bbloom's money, so a draft plan must not hand them out by default.
+    includedDomains: 0,
     translations: LANGUAGES.map((language) => ({
       language,
       name: "",
@@ -705,6 +708,27 @@ export default function PlanEditor() {
             </div>
             <p className="mt-2 text-xs text-ink-400">{t.plans.adChannelsHint}</p>
           </fieldset>
+
+          <div className="mt-5 max-w-xs">
+            <label className="label" htmlFor="plan-included-domains">
+              {t.plans.includedDomains}
+            </label>
+            {/* Left alone, a plan loaded from a backend that predates the
+                field posts nothing here, and the server keeps what it has. */}
+            <select
+              id="plan-included-domains"
+              className="field"
+              value={form.includedDomains ?? 0}
+              onChange={(e) => patch({ includedDomains: Number(e.target.value) })}
+            >
+              {[0, 1, 2, 3, 4, 5].map((count) => (
+                <option key={count} value={count}>
+                  {count}
+                </option>
+              ))}
+            </select>
+          </div>
+          <p className="mt-2 max-w-2xl text-xs text-ink-500">{t.plans.includedDomainsHint}</p>
         </section>
 
         <section className="rounded-3xl border border-ink-100 bg-surface p-6">

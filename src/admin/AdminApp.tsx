@@ -23,6 +23,8 @@ import AdCampaignNew from "./pages/AdCampaignNew";
 import AdCampaignDetail from "./pages/AdCampaignDetail";
 import AdCampaigns from "./pages/AdCampaigns";
 import AdAnalytics from "./pages/AdAnalytics";
+import Domains from "./pages/Domains";
+import DomainSettings from "./pages/DomainSettings";
 
 function Routed() {
   const { token, restoring } = useAuth();
@@ -56,6 +58,8 @@ function Routed() {
           <Route path="ads/tools" element={<AdTools />} />
           <Route path="ads/settings" element={<AdSettings />} />
           <Route path="ads/:campaignId" element={<AdCampaignDetail />} />
+          <Route path="domains" element={<Domains />} />
+          <Route path="domains/settings" element={<DomainSettings />} />
           <Route path="system" element={<SystemStatus />} />
           <Route path="system/emails" element={<Emails />} />
           <Route path="*" element={<Navigate to={adminPath()} replace />} />

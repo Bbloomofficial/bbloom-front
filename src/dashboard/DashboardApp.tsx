@@ -24,6 +24,7 @@ import Register from "./pages/Register";
 import SiteDesign from "./pages/SiteDesign";
 import Sites from "./pages/Sites";
 import SiteQr from "./pages/SiteQr";
+import SiteDomain from "./pages/SiteDomain";
 import Team from "./pages/Team";
 import { SiteScope } from "./site";
 import { OrderingScope } from "./ordering";
@@ -167,6 +168,11 @@ function SiteRoutes() {
               unlocks it, and that is a sentence the page can say.
             */}
             <Route path="qr" element={<SiteQr />} />
+            {/*
+              Routed on every plan and for every role, like `qr`: a plan with no
+              domain meets the offer here, and an editor is told who can order.
+            */}
+            <Route path="domain" element={<SiteDomain />} />
             {/*
               Routed for every role, not only owners: the overview only offers
               the link to an owner, and a screen that refuses politely is better

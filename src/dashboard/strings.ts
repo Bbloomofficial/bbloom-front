@@ -39,6 +39,8 @@ export type DashboardStrings = {
     ads: string;
     /** The printable card. Short: it sits in a row of tabs. */
     qr: string;
+    /** The domain screen. Short: it sits in a row of tabs. */
+    domain: string;
     billing: string;
     team: string;
     sites: string;
@@ -468,6 +470,65 @@ export type DashboardStrings = {
       { title: string; body: string; action: string }
     >;
   };
+  /** The .ge domain a plan includes: search, order, follow. */
+  domain: {
+    title: string;
+    subtitle: string;
+    locked: Record<PaidBlock, { title: string; body: string; action: string }>;
+    /** Paid, but on a plan that includes no domain. */
+    notIncluded: { title: string; body: string; action: string };
+    /** Included, but the subscription is in grace or otherwise not active. */
+    notActive: { title: string; body: string };
+    /** Included and paid, but registration is switched off on our side. */
+    unavailable: { title: string; body: string };
+    ownerOnly: string;
+    searchTitle: string;
+    searchHint: string;
+    searchLabel: string;
+    searchPlaceholder: string;
+    searchButton: string;
+    searching: string;
+    invalidName: string;
+    searchFailed: string;
+    result: Record<"AVAILABLE" | "TAKEN" | "UNAVAILABLE" | "UNKNOWN", (domain: string) => string>;
+    holderTitle: (domain: string) => string;
+    holderHint: string;
+    holderKind: string;
+    holderCompany: string;
+    holderPerson: string;
+    organisation: string;
+    firstName: string;
+    lastName: string;
+    contactFirstName: string;
+    contactLastName: string;
+    address: string;
+    city: string;
+    postcode: string;
+    phone: string;
+    email: string;
+    emailHint: string;
+    renewalNote: string;
+    acceptTerms: { before: string; link: string; after: string };
+    mustAcceptTerms: string;
+    submit: (domain: string) => string;
+    submitting: string;
+    orderFailed: string;
+    ordered: (domain: string) => string;
+    stage: Record<"working" | "active" | "failed" | "ended", string>;
+    stageHint: Record<"working" | "active" | "failed" | "ended", string>;
+    renewsBy: string;
+    website: string;
+    dnsPending: string;
+    sendCode: string;
+    sendingCode: string;
+    sendCodeHint: string;
+    sendCodeConfirm: (domain: string) => string;
+    codeSent: string;
+    sendCodeFailed: string;
+    loadFailed: string;
+    /** Keyed by the API's problem `code`; a code missing here falls back to the shared sentences. */
+    errors: Record<string, string>;
+  };
   inbox: {
     title: string;
     subtitle: string;
@@ -649,6 +710,7 @@ const en: DashboardStrings = {
     page: "Page",
     ads: "Advertising",
     qr: "QR code",
+    domain: "Domain",
     billing: "Billing",
     team: "Team",
     sites: "Websites",
@@ -1167,6 +1229,125 @@ const en: DashboardStrings = {
       },
     },
   },
+  domain: {
+    title: "Your domain",
+    subtitle:
+      "Your own .ge address, like your-business.ge, registered in your name and connected to your website. We register it, set it up and renew it while your plan is active.",
+    locked: {
+      FREE_PLAN: {
+        title: "A domain of your own comes with a paid plan",
+        body: "Your website works at its bbloom.ge address for free. Choose a plan that includes a domain and we'll register your own .ge name and connect it for you.",
+        action: "See plans",
+      },
+      LAPSED: {
+        title: "Your plan has stopped",
+        body: "Your website is still online at its bbloom.ge address. Restart your plan to register or keep your own domain.",
+        action: "Restart your plan",
+      },
+    },
+    notIncluded: {
+      title: "Your plan doesn't include a domain",
+      body: "A domain of your own comes with the higher plans. Switch plans and you can register it here straight away.",
+      action: "See plans",
+    },
+    notActive: {
+      title: "Available once your payment is through",
+      body: "A domain is registered for a year at a time, so we only register one while the subscription is paid up. Once your next payment goes through, you can order it here.",
+    },
+    unavailable: {
+      title: "Domain registration is paused for now",
+      body: "We can't register new domains at the moment. Please try again later, or write to us at hello@bbloom.ge.",
+    },
+    ownerOnly: "Only the website's owner can order its domain.",
+    searchTitle: "Find your name",
+    searchHint:
+      "Type the name you want. Only .ge names are available: use Latin letters, digits and hyphens.",
+    searchLabel: "Domain name",
+    searchPlaceholder: "your-business.ge",
+    searchButton: "Check",
+    searching: "Checking…",
+    invalidName:
+      "Use 2 to 63 Latin letters, digits or single hyphens, with no hyphen at the start or end.",
+    searchFailed: "We couldn't check that name. Please try again.",
+    result: {
+      AVAILABLE: (domain) => `${domain} is available.`,
+      TAKEN: (domain) => `${domain} is already taken. Try another name.`,
+      UNAVAILABLE: (domain) => `${domain} can't be registered. Try another name.`,
+      UNKNOWN: (domain) => `We couldn't check ${domain} just now. Try again in a moment.`,
+    },
+    holderTitle: (domain) => `Who will own ${domain}?`,
+    holderHint:
+      "The domain is registered in your name: you own it, and we look after it for you. Enter real details, because the registry can ask to check them.",
+    holderKind: "Registered to",
+    holderCompany: "A business",
+    holderPerson: "A person",
+    organisation: "Business name",
+    firstName: "First name",
+    lastName: "Last name",
+    contactFirstName: "Contact's first name",
+    contactLastName: "Contact's last name",
+    address: "Address",
+    city: "City",
+    postcode: "Postcode (optional)",
+    phone: "Phone",
+    email: "Email",
+    emailHint:
+      "The registrar, Netim, will write here in English to confirm this address. Please confirm it within 15 days.",
+    renewalNote:
+      "Your plan includes this domain. We renew it every year while your subscription is active. If the subscription ends, the domain isn't renewed, and we'll email you before it expires. Once a name is registered, it can't be changed.",
+    acceptTerms: {
+      before: "I confirm these details are correct and accept the ",
+      link: "terms of service",
+      after: ".",
+    },
+    mustAcceptTerms: "Tick the box to confirm your details and accept the terms.",
+    submit: (domain) => `Register ${domain}`,
+    submitting: "Sending…",
+    orderFailed: "We couldn't place the order. Please try again.",
+    ordered: (domain) =>
+      `Thank you, we've received your order for ${domain}. We'll email you as soon as it's registered.`,
+    stage: {
+      working: "Being registered",
+      active: "Active",
+      failed: "Delayed",
+      ended: "Not active",
+    },
+    stageHint: {
+      working:
+        "We're registering this domain. It usually takes from a few minutes to a day, and we'll email you when it's ready.",
+      active: "Registered in your name and connected to your website.",
+      failed:
+        "Something held up the registration. Our team knows and will sort it out or get in touch.",
+      ended:
+        "This domain isn't registered for this website. If you think that's wrong, write to us at hello@bbloom.ge.",
+    },
+    renewsBy: "Renewal due by",
+    website: "Website",
+    dnsPending: "Being connected…",
+    sendCode: "Email the transfer code",
+    sendingCode: "Sending…",
+    sendCodeHint:
+      "Only needed if you want to move the domain to another company. The code goes to the holder's email, not to us.",
+    sendCodeConfirm: (domain) => `Email the transfer code for ${domain} to its holder?`,
+    codeSent: "Sent. Check the holder's inbox.",
+    sendCodeFailed: "We couldn't send the code. Please try again.",
+    loadFailed: "We couldn't load your domain. Please try again.",
+    errors: {
+      DOMAIN_TAKEN: "This name is already taken. Try another one.",
+      DOMAIN_NOT_AVAILABLE: "This name can't be registered. Try another one.",
+      DOMAIN_CHECK_FAILED: "We couldn't check this name just now. Please try again.",
+      DOMAIN_ALREADY_ORDERED: "This name has already been ordered.",
+      DOMAIN_ALREADY_CONNECTED: "This domain is already connected to a website.",
+      DOMAINS_UNAVAILABLE:
+        "We can't register new domains at the moment. Please try again later, or write to us at hello@bbloom.ge.",
+      PLAN_EXCLUDES_DOMAIN: "Your plan doesn't include a domain.",
+      DOMAIN_ALLOWANCE_USED: "Your plan's domain is already registered for this website.",
+      SUBSCRIPTION_NOT_ACTIVE:
+        "A domain is registered for a year at a time, so we only register one while the subscription is paid up.",
+      DOMAIN_NOT_ACTIVE: "This domain isn't registered yet.",
+      REGISTRAR_REFUSED: "The registrar couldn't do that right now. Please try again later.",
+    },
+  },
   inbox: {
     title: "Inbox",
     subtitle: "Everything sent through your website's forms.",
@@ -1364,6 +1545,7 @@ const ka: DashboardStrings = {
     page: "გვერდი",
     ads: "რეკლამა",
     qr: "QR კოდი",
+    domain: "დომენი",
     billing: "გადახდები",
     team: "გუნდი",
     sites: "ვებგვერდები",
@@ -1882,6 +2064,125 @@ const ka: DashboardStrings = {
         body: "ვებგვერდი კვლავ ონლაინაა და კვლავ თქვენია. მხოლოდ ბარათი არ არის ხელმისაწვდომი, სანამ პაკეტი ისევ არ გააქტიურდება — თავიდან არაფრის მორგება არ დაგჭირდებათ.",
         action: "პაკეტის აღდგენა",
       },
+    },
+  },
+  domain: {
+    title: "თქვენი დომენი",
+    subtitle:
+      "საკუთარი .ge მისამართი, მაგალითად your-business.ge — დარეგისტრირებული თქვენს სახელზე და დაკავშირებული თქვენს ვებგვერდთან. ჩვენ ვარეგისტრირებთ, ვაწყობთ და ვაგრძელებთ, სანამ პაკეტი აქტიურია.",
+    locked: {
+      FREE_PLAN: {
+        title: "საკუთარი დომენი ფასიან პაკეტს მოყვება",
+        body: "თქვენი ვებგვერდი bbloom.ge-ის მისამართზე უფასოდ მუშაობს. აირჩიეთ პაკეტი, რომელშიც დომენი შედის, და თქვენს .ge სახელს ჩვენ დავარეგისტრირებთ და დავაკავშირებთ.",
+        action: "პაკეტების ნახვა",
+      },
+      LAPSED: {
+        title: "თქვენი პაკეტი შეწყვეტილია",
+        body: "ვებგვერდი კვლავ ონლაინაა bbloom.ge-ის მისამართზე. საკუთარი დომენის დასარეგისტრირებლად ან შესანარჩუნებლად პაკეტი აღადგინეთ.",
+        action: "პაკეტის აღდგენა",
+      },
+    },
+    notIncluded: {
+      title: "თქვენს პაკეტში დომენი არ შედის",
+      body: "საკუთარი დომენი უფრო მაღალ პაკეტებს მოყვება. შეცვალეთ პაკეტი და დომენს აქვე მაშინვე დაარეგისტრირებთ.",
+      action: "პაკეტების ნახვა",
+    },
+    notActive: {
+      title: "ხელმისაწვდომი იქნება გადახდის შემდეგ",
+      body: "დომენი ერთი წლით რეგისტრირდება, ამიტომ მას მხოლოდ მაშინ ვარეგისტრირებთ, როცა გამოწერა გადახდილია. შემდეგი გადახდის შემდეგ შეკვეთას აქვე შეძლებთ.",
+    },
+    unavailable: {
+      title: "დომენების რეგისტრაცია დროებით შეჩერებულია",
+      body: "ამჟამად ახალ დომენებს ვერ ვარეგისტრირებთ. სცადეთ მოგვიანებით ან მოგვწერეთ hello@bbloom.ge-ზე.",
+    },
+    ownerOnly: "დომენის შეკვეთა მხოლოდ ვებგვერდის მფლობელს შეუძლია.",
+    searchTitle: "მოძებნეთ სახელი",
+    searchHint:
+      "ჩაწერეთ სასურველი სახელი. ხელმისაწვდომია მხოლოდ .ge დომენები: გამოიყენეთ ლათინური ასოები, ციფრები და დეფისი.",
+    searchLabel: "დომენის სახელი",
+    searchPlaceholder: "your-business.ge",
+    searchButton: "შემოწმება",
+    searching: "მოწმდება…",
+    invalidName:
+      "გამოიყენეთ 2-დან 63-მდე ლათინური ასო, ციფრი ან ცალკეული დეფისი. სახელი დეფისით არ უნდა იწყებოდეს და არ უნდა მთავრდებოდეს.",
+    searchFailed: "სახელის შემოწმება ვერ მოხერხდა. სცადეთ ხელახლა.",
+    result: {
+      AVAILABLE: (domain) => `${domain} თავისუფალია.`,
+      TAKEN: (domain) => `${domain} უკვე დაკავებულია. სცადეთ სხვა სახელი.`,
+      UNAVAILABLE: (domain) => `${domain} ვერ დარეგისტრირდება. სცადეთ სხვა სახელი.`,
+      UNKNOWN: (domain) => `${domain} ახლა ვერ შევამოწმეთ. ცოტა ხანში სცადეთ ხელახლა.`,
+    },
+    holderTitle: (domain) => `ვის სახელზე დარეგისტრირდეს ${domain}?`,
+    holderHint:
+      "დომენი თქვენს სახელზე რეგისტრირდება: მფლობელი თქვენ ხართ, მის მოვლაზე კი ჩვენ ვზრუნავთ. შეიყვანეთ ნამდვილი მონაცემები — რეესტრმა შეიძლება მათი გადამოწმება მოითხოვოს.",
+    holderKind: "ვის სახელზე",
+    holderCompany: "კომპანია",
+    holderPerson: "ფიზიკური პირი",
+    organisation: "კომპანიის სახელი",
+    firstName: "სახელი",
+    lastName: "გვარი",
+    contactFirstName: "საკონტაქტო პირის სახელი",
+    contactLastName: "საკონტაქტო პირის გვარი",
+    address: "მისამართი",
+    city: "ქალაქი",
+    postcode: "საფოსტო ინდექსი (არასავალდებულო)",
+    phone: "ტელეფონი",
+    email: "ელფოსტა",
+    emailHint:
+      "რეგისტრატორი, Netim, ამ მისამართის დასადასტურებლად ინგლისურად მოგწერთ. გთხოვთ, დაადასტუროთ 15 დღის განმავლობაში.",
+    renewalNote:
+      "ეს დომენი თქვენს პაკეტში შედის. სანამ გამოწერა აქტიურია, მას ყოველ წელს ვაგრძელებთ. თუ გამოწერა შეწყდება, დომენი აღარ გაგრძელდება და ვადის ამოწურვამდე ელფოსტით შეგატყობინებთ. დარეგისტრირების შემდეგ სახელის შეცვლა აღარ შეიძლება.",
+    acceptTerms: {
+      before: "ვადასტურებ, რომ მონაცემები სწორია, და ვეთანხმები ",
+      link: "მომსახურების პირობებს",
+      after: ".",
+    },
+    mustAcceptTerms: "მონიშნეთ ველი, რომ დაადასტუროთ მონაცემები და დაეთანხმოთ პირობებს.",
+    submit: () => "დომენის დარეგისტრირება",
+    submitting: "იგზავნება…",
+    orderFailed: "შეკვეთა ვერ გაიგზავნა. სცადეთ ხელახლა.",
+    ordered: (domain) =>
+      `გმადლობთ, ${domain}-ის შეკვეთა მივიღეთ. დარეგისტრირებისთანავე ელფოსტით შეგატყობინებთ.`,
+    stage: {
+      working: "რეგისტრირდება",
+      active: "აქტიური",
+      failed: "შეფერხდა",
+      ended: "არააქტიური",
+    },
+    stageHint: {
+      working:
+        "დომენს ვარეგისტრირებთ. ჩვეულებრივ ამას რამდენიმე წუთიდან ერთ დღემდე სჭირდება. როცა მზად იქნება, ელფოსტით შეგატყობინებთ.",
+      active: "დარეგისტრირებულია თქვენს სახელზე და დაკავშირებულია თქვენს ვებგვერდთან.",
+      failed:
+        "რეგისტრაცია რაღაცამ შეაფერხა. ჩვენმა გუნდმა იცის და ან მოაგვარებს, ან დაგიკავშირდებათ.",
+      ended:
+        "ეს დომენი ამ ვებგვერდისთვის არ არის დარეგისტრირებული. თუ ფიქრობთ, რომ ეს შეცდომაა, მოგვწერეთ hello@bbloom.ge-ზე.",
+    },
+    renewsBy: "გაგრძელების ვადა",
+    website: "ვებგვერდი",
+    dnsPending: "უკავშირდება…",
+    sendCode: "გადატანის კოდის გაგზავნა",
+    sendingCode: "იგზავნება…",
+    sendCodeHint:
+      "საჭიროა მხოლოდ მაშინ, თუ დომენის სხვა კომპანიაში გადატანა გსურთ. კოდი მფლობელის ელფოსტაზე მივა და არა ჩვენთან.",
+    sendCodeConfirm: (domain) => `გავუგზავნოთ მფლობელს ${domain}-ის გადატანის კოდი?`,
+    codeSent: "გაიგზავნა. შეამოწმეთ მფლობელის ელფოსტა.",
+    sendCodeFailed: "კოდი ვერ გაიგზავნა. სცადეთ ხელახლა.",
+    loadFailed: "დომენის მონაცემები ვერ ჩაიტვირთა. სცადეთ ხელახლა.",
+    errors: {
+      DOMAIN_TAKEN: "ეს სახელი უკვე დაკავებულია. სცადეთ სხვა.",
+      DOMAIN_NOT_AVAILABLE: "ეს სახელი ვერ დარეგისტრირდება. სცადეთ სხვა.",
+      DOMAIN_CHECK_FAILED: "სახელი ახლა ვერ შევამოწმეთ. სცადეთ ხელახლა.",
+      DOMAIN_ALREADY_ORDERED: "ეს სახელი უკვე შეკვეთილია.",
+      DOMAIN_ALREADY_CONNECTED: "ეს დომენი უკვე დაკავშირებულია ვებგვერდთან.",
+      DOMAINS_UNAVAILABLE:
+        "ამჟამად ახალ დომენებს ვერ ვარეგისტრირებთ. სცადეთ მოგვიანებით ან მოგვწერეთ hello@bbloom.ge-ზე.",
+      PLAN_EXCLUDES_DOMAIN: "თქვენს პაკეტში დომენი არ შედის.",
+      DOMAIN_ALLOWANCE_USED: "თქვენი პაკეტის დომენი ამ ვებგვერდისთვის უკვე დარეგისტრირებულია.",
+      SUBSCRIPTION_NOT_ACTIVE:
+        "დომენი ერთი წლით რეგისტრირდება, ამიტომ მას მხოლოდ მაშინ ვარეგისტრირებთ, როცა გამოწერა გადახდილია.",
+      DOMAIN_NOT_ACTIVE: "ეს დომენი ჯერ არ არის დარეგისტრირებული.",
+      REGISTRAR_REFUSED: "რეგისტრატორმა ეს ახლა ვერ შეასრულა. სცადეთ მოგვიანებით.",
     },
   },
   inbox: {
