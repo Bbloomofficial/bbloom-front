@@ -9,7 +9,7 @@ export type AdminStrings = {
   brand: string;
   /** The badge beside the logo, read together with it: short, so it fits in Georgian too. */
   staffBadge: string;
-  nav: { sites: string; newSite: string; system: string; accounts: string; plans: string; promoCodes: string; newCustomerOffer: string; ads: string; pricing: string; openMenu: string; closeMenu: string; menu: string; skipToContent: string; overview: string; systemStatus: string; emails: string };
+  nav: { sites: string; newSite: string; system: string; accounts: string; plans: string; promoCodes: string; newCustomerOffer: string; ads: string; pricing: string; openMenu: string; closeMenu: string; menu: string; skipToContent: string; overview: string; systemStatus: string; emails: string; domains: string; domainOrders: string; domainSettings: string };
   signedInAs: string;
   /** Shared by every admin list: search, filters, the count and paging. */
   list: {
@@ -767,6 +767,95 @@ export type AdminStrings = {
     disabled: string;
     language: string;
   };
+  /** Domain registration through Netim: the order queue and the registrar settings. */
+  domains: {
+    title: string;
+    subtitle: string;
+    filterAttention: string;
+    filterAll: string;
+    loadFailed: string;
+    empty: string;
+    emptyAttention: string;
+    actionFailed: string;
+    colDomain: string;
+    colStatus: string;
+    colHolder: string;
+    colOrdered: string;
+    colExpires: string;
+    colCost: string;
+    colActions: string;
+    openSite: string;
+    dnsMissing: string;
+    approvedBy: (email: string) => string;
+    status: Record<
+      "AWAITING_APPROVAL" | "REQUESTED" | "PENDING" | "ACTIVE" | "FAILED" | "REJECTED" | "EXPIRED",
+      string
+    >;
+    approve: string;
+    reject: string;
+    retry: string;
+    retryDns: string;
+    working: string;
+    approveConfirm: (domain: string, holder: string) => string;
+    retryConfirm: (domain: string) => string;
+    rejectPrompt: (domain: string) => string;
+    settings: {
+      title: string;
+      subtitle: string;
+      loadFailed: string;
+      saveFailed: string;
+      saved: string;
+      save: string;
+      saving: string;
+      stateOff: string;
+      stateOffBody: string;
+      stateTest: string;
+      stateTestBody: string;
+      stateLive: string;
+      stateLiveBody: string;
+      savedBy: (when: string, email: string) => string;
+      savedAt: (when: string) => string;
+      noKeyTitle: string;
+      noKeyBody: string;
+      enabledLabel: string;
+      enabledHint: string;
+      environmentLabel: string;
+      environments: Record<"OTE" | "PRODUCTION", string>;
+      oteHint: string;
+      productionHint: string;
+      productionConfirm: string;
+      credentialsTitle: string;
+      accountLabel: string;
+      accountHint: string;
+      secretLabel: string;
+      secretStored: (hint: string) => string;
+      secretNotStored: string;
+      clearSecret: string;
+      clearSecretConfirm: string;
+      urlLabel: string;
+      urlHint: string;
+      limitsTitle: string;
+      limitsHint: string;
+      approvalLabel: string;
+      approvalHint: string;
+      maxPriceLabel: string;
+      maxPriceHint: string;
+      dailyLimitLabel: string;
+      dailyLimitHint: string;
+      ipLabel: string;
+      ipHint: string;
+      badPrice: string;
+      badLimit: string;
+      badIp: string;
+      test: string;
+      testing: string;
+      testNeedsConfig: string;
+      testOk: (environment: string) => string;
+      testBad: string;
+      testFailed: string;
+      balance: (amount: string) => string;
+    };
+  };
   plans: {
     title: string;
     subtitle: string;
@@ -846,6 +935,8 @@ export type AdminStrings = {
     /** "Modern unlocks: Simple, Classic, Modern" — the ladder, spelled out. */
     maxTemplateTierIncludes: (tier: string, included: string) => string;
     maxTemplateTierNoneIncludes: string;
+    includedDomains: string;
+    includedDomainsHint: string;
     adImpressions: string;
     adImpressionsHint: string;
     adImpressionsUnlimited: string;
@@ -915,7 +1006,7 @@ export type AdminStrings = {
 const en: AdminStrings = {
   brand: "bbloom staff",
   staffBadge: "Staff",
-  nav: { sites: "Sites", newSite: "New site", system: "System", accounts: "Accounts", plans: "Plans", promoCodes: "Discounts", newCustomerOffer: "New customers", ads: "Ads", pricing: "Pricing", openMenu: "Open menu", closeMenu: "Close menu", menu: "Menu", skipToContent: "Skip to content", overview: "Overview", systemStatus: "Status", emails: "Emails" },
+  nav: { sites: "Sites", newSite: "New site", system: "System", accounts: "Accounts", plans: "Plans", promoCodes: "Discounts", newCustomerOffer: "New customers", ads: "Ads", pricing: "Pricing", openMenu: "Open menu", closeMenu: "Close menu", menu: "Menu", skipToContent: "Skip to content", overview: "Overview", systemStatus: "Status", emails: "Emails", domains: "Domains", domainOrders: "Orders", domainSettings: "Settings" },
   signedInAs: "Signed in as",
   list: {
     search: "Search",
@@ -1887,6 +1978,106 @@ const en: AdminStrings = {
     disabled: "Disabled",
     language: "Language",
   },
+  domains: {
+    title: "Domain orders",
+    subtitle:
+      "Every .ge domain a client has ordered. Approving one registers it with Netim straight away and spends money from the prepaid account — there are no refunds.",
+    filterAttention: "Needs attention",
+    filterAll: "All",
+    loadFailed: "Couldn't load the domain orders.",
+    empty: "No domain has been ordered yet.",
+    emptyAttention: "Nothing needs you right now.",
+    actionFailed: "That didn't go through. Check the order and try again.",
+    colDomain: "Domain",
+    colStatus: "Status",
+    colHolder: "Holder",
+    colOrdered: "Ordered",
+    colExpires: "Expires",
+    colCost: "Cost",
+    colActions: "Actions",
+    openSite: "Open website",
+    dnsMissing: "Not pointed at us yet",
+    approvedBy: (email) => `Approved by ${email}`,
+    status: {
+      AWAITING_APPROVAL: "Waiting for approval",
+      REQUESTED: "Sent",
+      PENDING: "Pending at Netim",
+      ACTIVE: "Active",
+      FAILED: "Failed",
+      REJECTED: "Rejected",
+      EXPIRED: "Expired",
+    },
+    approve: "Approve",
+    reject: "Reject",
+    retry: "Try again",
+    retryDns: "Set up DNS again",
+    working: "Working…",
+    approveConfirm: (domain, holder) =>
+      `Register ${domain} for ${holder} now? This spends money from the Netim account and can't be undone.`,
+    retryConfirm: (domain) => `Try ${domain} again? If it goes through, it spends money from the Netim account.`,
+    rejectPrompt: (domain) =>
+      `Reject ${domain}? The client gets an email. Write the reason they'll see, or leave it empty.`,
+    settings: {
+      title: "Domain settings",
+      subtitle: "The Netim account bbloom registers clients' domains with, and the limits on what it may spend.",
+      loadFailed: "Couldn't load the domain settings.",
+      saveFailed: "The settings weren't saved. Try again.",
+      saved: "Saved.",
+      save: "Save",
+      saving: "Saving…",
+      stateOff: "Domain registration is off",
+      stateOffBody: "Clients can't order domains until registration is switched on with an account ID and password.",
+      stateTest: "Connected to Netim's test system",
+      stateTestBody: "Orders go to Netim's sandbox (OTE). Nothing is really registered and nothing is charged.",
+      stateLive: "Live: orders register real domains",
+      stateLiveBody: "Every approved order is a real registration paid from the Netim account balance.",
+      savedBy: (when, email) => `Last saved by ${email}, ${when}`,
+      savedAt: (when) => `Last saved ${when}`,
+      noKeyTitle: "The server has no key to store the password with",
+      noKeyBody:
+        "bbloom.payments.credential-key isn't set on the server, so a password can't be saved. Set it on the server first, then come back.",
+      enabledLabel: "Domain registration is on",
+      enabledHint: "While it's off, clients can't search or order, and nothing is sent to Netim.",
+      environmentLabel: "Netim system",
+      environments: { OTE: "Test (OTE)", PRODUCTION: "Live" },
+      oteHint:
+        "Netim's sandbox. Use the separate test account and password Netim gave you; it has its own test balance and registers nothing real.",
+      productionHint:
+        "The real registry. Every approved order costs money and can't be refunded. Use the live account's own password, never the test one.",
+      productionConfirm:
+        "Switch to the live Netim system? From now on, approved orders register real domains and are paid from the account balance.",
+      credentialsTitle: "Netim account",
+      accountLabel: "Reseller ID",
+      accountHint: "Your Netim reseller ID, which also becomes the admin, tech and billing contact on every domain.",
+      secretLabel: "API password",
+      secretStored: (hint) => `A password ending in ${hint} is stored. Leave this empty to keep it.`,
+      secretNotStored: "No password is stored.",
+      clearSecret: "Remove the password",
+      clearSecretConfirm: "Remove the stored Netim password? Registration stops until a new one is saved.",
+      urlLabel: "API address (optional)",
+      urlHint: "Leave empty to use Netim's standard address for the system chosen above.",
+      limitsTitle: "Spending limits",
+      limitsHint: "These stop a mistake or an abuse from emptying the account. Netim doesn't refund registrations.",
+      approvalLabel: "Staff approve every order",
+      approvalHint: "Orders wait in the queue until someone here approves them. Recommended until the flow has run for a while.",
+      maxPriceLabel: "Highest price per domain (€)",
+      maxPriceHint: "A name that costs more is refused, and so is any premium name.",
+      dailyLimitLabel: "Registrations a day",
+      dailyLimitHint: "Beyond this, new orders wait for approval even when approval is off.",
+      ipLabel: "Server IPv4 address",
+      ipHint: "Where new domains point. The address of the server that serves client websites.",
+      badPrice: "Enter the price in euro, for example 30 or 30.00.",
+      badLimit: "Enter a whole number of 1 or more.",
+      badIp: "Enter the server's public IPv4 address, for example 203.0.113.10.",
+      test: "Test the connection",
+      testing: "Testing…",
+      testNeedsConfig: "Save an enabled account with a password to test the connection.",
+      testOk: (environment) => `Connected to Netim (${environment}).`,
+      testBad: "Netim refused the connection.",
+      testFailed: "The test couldn't run. Try again.",
+      balance: (amount) => `Balance ${amount}`,
+    },
+  },
   plans: {
     title: "Pricing plans",
     subtitle: "What the pricing page offers and what the panel charges.",
@@ -1979,6 +2170,9 @@ const en: AdminStrings = {
     maxTemplateTierIncludes: (tier, included) =>
       `${tier} includes: ${included}.`,
     maxTemplateTierNoneIncludes: "Every design, including any added later.",
+    includedDomains: ".ge domains included",
+    includedDomainsHint:
+      "How many .ge domains we register, at our cost, for a website on this plan. Zero also means the plan can't connect a domain the client already owns. Changing it doesn't touch domains already registered.",
     adImpressions: "Ad impressions a month",
     adImpressionsHint:
       "Leave blank for no limit. 0 is not the same thing — it means this plan includes no advertising at all.",
@@ -2061,7 +2255,7 @@ const en: AdminStrings = {
 const ka: AdminStrings = {
   brand: "ბიბლუმის გუნდი",
   staffBadge: "გუნდი",
-  nav: { sites: "საიტები", newSite: "ახალი საიტი", system: "სისტემა", accounts: "ანგარიშები", plans: "პაკეტები", promoCodes: "ფასდაკლებები", newCustomerOffer: "ახალი კლიენტები", ads: "რეკლამა", pricing: "ფასები", openMenu: "მენიუს გახსნა", closeMenu: "მენიუს დახურვა", menu: "მენიუ", skipToContent: "მთავარ შინაარსზე გადასვლა", overview: "მიმოხილვა", systemStatus: "სტატუსი", emails: "ელფოსტა" },
+  nav: { sites: "საიტები", newSite: "ახალი საიტი", system: "სისტემა", accounts: "ანგარიშები", plans: "პაკეტები", promoCodes: "ფასდაკლებები", newCustomerOffer: "ახალი კლიენტები", ads: "რეკლამა", pricing: "ფასები", openMenu: "მენიუს გახსნა", closeMenu: "მენიუს დახურვა", menu: "მენიუ", skipToContent: "მთავარ შინაარსზე გადასვლა", overview: "მიმოხილვა", systemStatus: "სტატუსი", emails: "ელფოსტა", domains: "დომენები", domainOrders: "შეკვეთები", domainSettings: "პარამეტრები" },
   signedInAs: "შესული ხართ როგორც",
   list: {
     search: "ძებნა",
@@ -3014,6 +3208,107 @@ const ka: AdminStrings = {
     disabled: "გათიშული",
     language: "ენა",
   },
+  domains: {
+    title: "დომენების შეკვეთები",
+    subtitle:
+      "კლიენტების მიერ შეკვეთილი ყველა .ge დომენი. დადასტურებისთანავე დომენი Netim-ში რეგისტრირდება და თანხა წინასწარ შევსებული ანგარიშიდან ჩამოიჭრება — თანხა არ ბრუნდება.",
+    filterAttention: "საჭიროებს ყურადღებას",
+    filterAll: "ყველა",
+    loadFailed: "დომენების შეკვეთები ვერ ჩაიტვირთა.",
+    empty: "დომენი ჯერ არავის შეუკვეთავს.",
+    emptyAttention: "ახლა არაფერი გელოდებათ.",
+    actionFailed: "მოქმედება ვერ შესრულდა. გადაამოწმეთ შეკვეთა და სცადეთ თავიდან.",
+    colDomain: "დომენი",
+    colStatus: "სტატუსი",
+    colHolder: "მფლობელი",
+    colOrdered: "შეკვეთილია",
+    colExpires: "ვადა",
+    colCost: "ღირებულება",
+    colActions: "მოქმედებები",
+    openSite: "ვებგვერდის გახსნა",
+    dnsMissing: "ჯერ ჩვენზე არ არის მიმართული",
+    approvedBy: (email) => `დაადასტურა ${email}`,
+    status: {
+      AWAITING_APPROVAL: "ელოდება დადასტურებას",
+      REQUESTED: "გაგზავნილია",
+      PENDING: "მუშავდება Netim-ში",
+      ACTIVE: "აქტიური",
+      FAILED: "ვერ შესრულდა",
+      REJECTED: "უარყოფილია",
+      EXPIRED: "ვადაგასულია",
+    },
+    approve: "დადასტურება",
+    reject: "უარყოფა",
+    retry: "თავიდან ცდა",
+    retryDns: "DNS-ის თავიდან დაყენება",
+    working: "მიმდინარეობს…",
+    approveConfirm: (domain, holder) =>
+      `დავარეგისტრიროთ ${domain} ახლავე (${holder})? თანხა Netim-ის ანგარიშიდან ჩამოიჭრება და ამის გაუქმება შეუძლებელია.`,
+    retryConfirm: (domain) =>
+      `ვცადოთ ${domain} თავიდან? თუ რეგისტრაცია შედგება, თანხა Netim-ის ანგარიშიდან ჩამოიჭრება.`,
+    rejectPrompt: (domain) =>
+      `უარვყოთ ${domain}? კლიენტს ელფოსტა მიუვა. დაწერეთ მიზეზი, რომელსაც ის ნახავს, ან ცარიელი დატოვეთ.`,
+    settings: {
+      title: "დომენების პარამეტრები",
+      subtitle: "Netim-ის ანგარიში, რომლითაც ბიბლუმი კლიენტების დომენებს არეგისტრირებს, და ხარჯვის ლიმიტები.",
+      loadFailed: "დომენების პარამეტრები ვერ ჩაიტვირთა.",
+      saveFailed: "პარამეტრები არ შეინახა. სცადეთ თავიდან.",
+      saved: "შეინახა.",
+      save: "შენახვა",
+      saving: "ინახება…",
+      stateOff: "დომენების რეგისტრაცია გამორთულია",
+      stateOffBody: "კლიენტები დომენს ვერ შეუკვეთავენ, სანამ რეგისტრაციას ანგარიშის ID-ით და პაროლით არ ჩართავთ.",
+      stateTest: "დაკავშირებულია Netim-ის სატესტო სისტემასთან",
+      stateTestBody: "შეკვეთები Netim-ის სატესტო გარემოში (OTE) მიდის. სინამდვილეში არაფერი რეგისტრირდება და თანხა არ ჩამოიჭრება.",
+      stateLive: "რეალური რეჟიმი: შეკვეთები ნამდვილ დომენებს არეგისტრირებს",
+      stateLiveBody: "ყოველი დადასტურებული შეკვეთა ნამდვილი რეგისტრაციაა და Netim-ის ანგარიშის ბალანსიდან იხდება.",
+      savedBy: (when, email) => `ბოლოს შეინახა ${email}, ${when}`,
+      savedAt: (when) => `ბოლოს შეინახა: ${when}`,
+      noKeyTitle: "სერვერზე პაროლის შესანახი გასაღები არ არის",
+      noKeyBody:
+        "სერვერზე მითითებული არ არის bbloom.payments.credential-key, ამიტომ პაროლი ვერ შეინახება. ჯერ ეს გასაღები დააყენეთ სერვერზე.",
+      enabledLabel: "დომენების რეგისტრაცია ჩართულია",
+      enabledHint: "სანამ გამორთულია, კლიენტები ვერც მოძებნიან და ვერც შეუკვეთავენ, Netim-ს კი არაფერი ეგზავნება.",
+      environmentLabel: "Netim-ის სისტემა",
+      environments: { OTE: "სატესტო (OTE)", PRODUCTION: "რეალური" },
+      oteHint:
+        "Netim-ის სატესტო გარემო. გამოიყენეთ Netim-ისგან მიღებული ცალკე სატესტო ანგარიში და პაროლი; მას საკუთარი სატესტო ბალანსი აქვს და ნამდვილად არაფერს არეგისტრირებს.",
+      productionHint:
+        "ნამდვილი რეესტრი. ყოველი დადასტურებული შეკვეთა ფასიანია და თანხა არ ბრუნდება. გამოიყენეთ რეალური ანგარიშის საკუთარი პაროლი და არასდროს სატესტო.",
+      productionConfirm:
+        "გადავიდეთ Netim-ის რეალურ სისტემაზე? ამიერიდან დადასტურებული შეკვეთები ნამდვილ დომენებს დაარეგისტრირებს და ანგარიშის ბალანსიდან გადაიხდება.",
+      credentialsTitle: "Netim-ის ანგარიში",
+      accountLabel: "რესელერის ID",
+      accountHint: "თქვენი Netim-ის რესელერის ID. ის ყველა დომენზე ადმინისტრაციული, ტექნიკური და საბილინგო კონტაქტიც იქნება.",
+      secretLabel: "API პაროლი",
+      secretStored: (hint) => `შენახულია პაროლი, რომელიც ${hint}-ით მთავრდება. მის შესანარჩუნებლად ველი ცარიელი დატოვეთ.`,
+      secretNotStored: "პაროლი შენახული არ არის.",
+      clearSecret: "პაროლის წაშლა",
+      clearSecretConfirm: "წავშალოთ შენახული Netim-ის პაროლი? რეგისტრაცია შეჩერდება, სანამ ახალს არ შეინახავთ.",
+      urlLabel: "API მისამართი (არასავალდებულო)",
+      urlHint: "ცარიელი დატოვეთ, რომ ზემოთ არჩეული სისტემის სტანდარტული მისამართი გამოვიყენოთ.",
+      limitsTitle: "ხარჯვის ლიმიტები",
+      limitsHint: "ეს ლიმიტები არ აძლევს შეცდომას ან ბოროტად გამოყენებას ანგარიშის დაცარიელების საშუალებას. Netim რეგისტრაციის თანხას არ აბრუნებს.",
+      approvalLabel: "ყოველ შეკვეთას თანამშრომელი ადასტურებს",
+      approvalHint: "შეკვეთები რიგში ელოდება, სანამ ვინმე აქედან არ დაადასტურებს. რეკომენდებულია, სანამ პროცესი კარგად არ გამოიცდება.",
+      maxPriceLabel: "მაქსიმალური ფასი ერთ დომენზე (€)",
+      maxPriceHint: "უფრო ძვირი სახელი, ისევე როგორც ნებისმიერი პრემიუმ სახელი, უარყოფილი იქნება.",
+      dailyLimitLabel: "რეგისტრაციები დღეში",
+      dailyLimitHint: "ამ რაოდენობის შემდეგ ახალი შეკვეთები დადასტურებას დაელოდება, მაშინაც კი, თუ დადასტურება გამორთულია.",
+      ipLabel: "სერვერის IPv4 მისამართი",
+      ipHint: "სად მიემართება ახალი დომენები: იმ სერვერის მისამართი, რომელიც კლიენტების ვებგვერდებს ემსახურება.",
+      badPrice: "მიუთითეთ ფასი ევროში, მაგალითად 30 ან 30.00.",
+      badLimit: "მიუთითეთ მთელი რიცხვი, 1 ან მეტი.",
+      badIp: "მიუთითეთ სერვერის საჯარო IPv4 მისამართი, მაგალითად 203.0.113.10.",
+      test: "კავშირის შემოწმება",
+      testing: "მოწმდება…",
+      testNeedsConfig: "კავშირის შესამოწმებლად შეინახეთ ჩართული ანგარიში პაროლით.",
+      testOk: (environment) => `Netim-თან კავშირი დამყარდა (${environment}).`,
+      testBad: "Netim-მა კავშირზე უარი თქვა.",
+      testFailed: "შემოწმება ვერ შესრულდა. სცადეთ თავიდან.",
+      balance: (amount) => `ბალანსი: ${amount}`,
+    },
+  },
   plans: {
     title: "ფასების პაკეტები",
     subtitle: "რას სთავაზობს ფასების გვერდი და რას ახდევინებს პანელი.",
@@ -3109,6 +3404,9 @@ const ka: AdminStrings = {
       `„${tier}“ მოიცავს: ${included}.`,
     maxTemplateTierNoneIncludes:
       "ყველა დიზაინი, მათ შორის ის, რაც მოგვიანებით დაემატება.",
+    includedDomains: "პაკეტში შემავალი .ge დომენები",
+    includedDomainsHint:
+      "რამდენ .ge დომენს ვარეგისტრირებთ ჩვენი ხარჯით ამ პაკეტზე მყოფი ვებგვერდისთვის. 0 იმასაც ნიშნავს, რომ კლიენტი საკუთარ, უკვე არსებულ დომენს ვერ დააკავშირებს. ცვლილება უკვე დარეგისტრირებულ დომენებზე არ მოქმედებს.",
     adImpressions: "რეკლამის ჩვენებები თვეში",
     adImpressionsHint:
       "შეზღუდვის მოსახსნელად დატოვეთ ცარიელი. 0 სხვა რამეს ნიშნავს — ამ პაკეტში რეკლამა საერთოდ არ შედის.",

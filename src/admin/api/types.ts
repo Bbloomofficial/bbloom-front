@@ -487,6 +487,12 @@ export type AdminPlanDto = {
    */
   maxTemplateTier?: TemplateTier | null;
   /**
+   * How many .ge domains bbloom registers for a site on this plan. Zero also
+   * means the plan cannot connect a domain the client already owns. Absent on
+   * a backend that predates it; an absent value on save keeps the stored one.
+   */
+  includedDomains?: number;
+  /**
    * How many ad impressions a month this plan includes. `null` is **unmetered**,
    * which is the opposite end of the scale from `0` — a plan that includes no
    * impressions at all. Nothing may treat them as the same absence.

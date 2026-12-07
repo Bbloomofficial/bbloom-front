@@ -19,6 +19,7 @@ type NavKey =
   | "orders"
   | "ads"
   | "qr"
+  | "domain"
   | "billing"
   | "team"
   | "sites"
@@ -45,6 +46,9 @@ const NAV_ICONS: Record<NavKey, string> = {
   // for is the thing itself, and three finder squares are the one shape
   // everybody already reads as "scan this".
   qr: "M3 3h5v5H3zM4.5 4.5v2h2v-2zM12 3h5v5h-5zM13.5 4.5v2h2v-2zM3 12h5v5H3zM4.5 13.5v2h2v-2zM10 3h1.6v1.6H10zM10 6.4h1.6V8H10zM11.4 11.4h2.2v2.2h-2.2zM14.8 11.4H17v2.2h-2.2zM11.4 14.8h2.2V17h-2.2zM14.8 14.8H17V17h-2.2zM3 9.4h5.6v1.5H3zM10 9.4h7v1.5h-7z",
+  // A globe: an address on the web, which is what a domain is to a client.
+  domain:
+    "M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm5.9 7.2h-2.6a12.6 12.6 0 0 0-1.1-4.9 6.4 6.4 0 0 1 3.7 4.9Zm-5.9-5.5c.7.9 1.5 2.8 1.7 5.5H8.3c.2-2.7 1-4.6 1.7-5.5ZM7.8 4.3a12.6 12.6 0 0 0-1.1 4.9H4.1a6.4 6.4 0 0 1 3.7-4.9Zm-3.7 6.5h2.6c.1 1.8.5 3.5 1.1 4.9a6.4 6.4 0 0 1-3.7-4.9Zm5.9 5.5c-.7-.9-1.5-2.8-1.7-5.5h3.4c-.2 2.7-1 4.6-1.7 5.5Zm2.2-.6c.6-1.4 1-3.1 1.1-4.9h2.6a6.4 6.4 0 0 1-3.7 4.9Z",
   account:
     "M10 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm0 1.5c-3.6 0-6.5 2.2-6.5 4.4V17h13v-1.1c0-2.2-2.9-4.4-6.5-4.4Z",
   // An arrow leaving a doorway: going back out to the public site, which is a
@@ -256,6 +260,14 @@ function SiteTabs({ site }: { site: AccountSite }) {
       label: t.nav.qr,
       end: false,
       icon: "qr",
+    },
+    // Shown on every plan, like `qr`: for a plan without a domain, the tab
+    // is where a client learns that one comes with a higher plan.
+    {
+      to: dashPath(`/s/${site.id}/domain`),
+      label: t.nav.domain,
+      end: false,
+      icon: "domain",
     },
     {
       to: dashPath(`/s/${site.id}/billing`),

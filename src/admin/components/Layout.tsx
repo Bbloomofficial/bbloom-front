@@ -17,6 +17,7 @@ import {
   SignOutIcon,
   SitesIcon,
   SystemIcon,
+  DomainsIcon,
 } from "./NavIcons";
 import { adminStrings } from "../strings";
 
@@ -219,6 +220,17 @@ export default function Layout({ children }: { children: ReactNode }) {
         { to: adminPath("/ads"), label: t.nav.overview },
         { to: adminPath("/ads/settings"), label: t.ads.settingsLink },
         { to: adminPath("/ads/tools"), label: t.ads.tools },
+      ],
+    },
+    {
+      key: "domains",
+      to: adminPath("/domains"),
+      label: t.nav.domains,
+      icon: DomainsIcon,
+      match: [adminPath("/domains")],
+      tabs: [
+        { to: adminPath("/domains"), label: t.nav.domainOrders },
+        { to: adminPath("/domains/settings"), label: t.nav.domainSettings },
       ],
     },
     ...(forbidden
